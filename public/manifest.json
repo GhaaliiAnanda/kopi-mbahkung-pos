@@ -1,0 +1,17 @@
+{
+  "name": "Kopi MbahKung POS",
+  "short_name": "MbahKung POS",
+  "description": "Aplikasi Point of Sale untuk kedai kopi Kopi MbahKung",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EB",
+  "theme_color": "#F5F2EB",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
