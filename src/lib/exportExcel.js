@@ -83,11 +83,9 @@ export async function exportRekapExcel({
   const openingCash = Number(shift?.opening_cash || 0);
   const closingActual = shift?.closing_cash_actual != null ? Number(shift.closing_cash_actual) : null;
 
-  // =========================================================
-  // SHEET 1: Ringkasan Shift
-  // =========================================================
+  // Sheet 1: Ringkasan Shift
   const s1 = wb.addWorksheet('Ringkasan Shift');
-  s1.addRow(['KOPI MBAHKUNG — LAPORAN REKAP & SHIFT']).font = {
+  s1.addRow(['KOPI MBAHKUNG: LAPORAN REKAP & SHIFT']).font = {
     name: 'Calibri',
     size: 14,
     bold: true,
@@ -186,9 +184,7 @@ export async function exportRekapExcel({
 
   autoFitColumns(s1, 18, 44);
 
-  // =========================================================
-  // SHEET 2: Rincian Transaksi
-  // =========================================================
+  // Sheet 2: Rincian Transaksi
   const s2 = wb.addWorksheet('Rincian Transaksi');
   const s2Header = s2.addRow([
     'No',
@@ -251,9 +247,7 @@ export async function exportRekapExcel({
   s2TotalRow.getCell(8).alignment = { horizontal: 'right' };
   autoFitColumns(s2, 8, 52);
 
-  // =========================================================
-  // SHEET 3: Menu Terlaris
-  // =========================================================
+  // Sheet 3: Menu Terlaris
   const s3 = wb.addWorksheet('Menu Terlaris');
   const s3Header = s3.addRow([
     'Peringkat',
@@ -304,9 +298,7 @@ export async function exportRekapExcel({
   s3TotalRow.getCell(5).alignment = { horizontal: 'right' };
   autoFitColumns(s3, 12, 40);
 
-  // =========================================================
-  // SHEET 4: Kas Keluar
-  // =========================================================
+  // Sheet 4: Kas Keluar
   const s4 = wb.addWorksheet('Kas Keluar');
   const s4Header = s4.addRow(['No', 'Waktu', 'Keterangan Pengeluaran', 'Nominal (Rp)']);
   styleHeaderRow(s4Header);

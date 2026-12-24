@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   AlertTriangle,
   Coffee,
+  RefreshCw,
 } from 'lucide-react';
 import { formatRp, generateReceiptNo } from '../lib/format';
 import { supabase } from '../lib/supabase';
@@ -19,6 +20,8 @@ const CATEGORIES = ['Semua', 'Kopi', 'Non-Kopi', 'Snack'];
 export default function KasirTab({
   menus,
   menusLoading,
+  networkError,
+  onRetry,
   activeShift,
   cart,
   setCart,
@@ -151,37 +154,39 @@ export default function KasirTab({
   }
 
   return (
-    <div className="flex flex-col gap-4 lg:h-[calc(100vh-5.5rem)] lg:flex-row">
-      {/* LEFT 62%: Katalog Menu */}
-      <section className="flex min-h-0 flex-col rounded-xl border border-[#E4DFD5] bg-white p-4 lg:w-[62%]">
+    <div className="flex flex-col gap-4 lg:h-[calc(100dvh-6.25rem)] lg:min-h-[540px] lg:flex-row">
+      <section
+        aria-label="Katalog menu"
+        className="flex min-h-0 flex-col rounded-[2px] border border-[#1C1917] bg-white p-4 lg:w-[62%]"
+      >
         {!activeShift && (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">
-            <div className="flex items-center gap-2 font-medium">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#78350F] bg-[#FEF3C7] px-3.5 py-2 text-xs text-[#78350F]">
+            <div className="flex items-center gap-2 font-semibold">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#78350F]" aria-hidden="true" />
               <span>Shift kasir belum dibuka. Buka shift agar laci tunai tercatat akurat.</span>
             </div>
             <button
               type="button"
               onClick={onNavigateShift}
-              className="rounded-md bg-amber-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-800"
+              className="tactile-press min-h-[44px] rounded-[2px] border border-[#78350F] bg-[#78350F] px-3 text-xs font-bold text-white hover:bg-[#451A03] sm:min-h-[36px]"
             >
               Buka Shift
             </button>
           </div>
         )}
 
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col gap-3 border-b border-[#E4DFD5] pb-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col gap-3 border-b border-[#1C1917] pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div role="group" aria-label="Filter kategori menu" className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`tactile-press rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                className={`tactile-press min-h-[44px] rounded-[2px] border px-3 text-xs font-bold ${
                   selectedCategory === cat
-                    ? 'bg-[#1C1917] text-white'
-                    : 'border border-[#E4DFD5] bg-[#F5F2EB]/60 text-[#1C1917]/80 hover:bg-[#F5F2EB]'
+                    ? 'border-[#1C1917] bg-[#1C1917] text-white'
+                    : 'border-[#78716C] bg-[#FAF8F4] text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]'
                 }`}
               >
                 {cat}
@@ -190,35 +195,74 @@ export default function KasirTab({
           </div>
 
           <div className="relative sm:w-56">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1C1917]/40" />
+            <label htmlFor="kasir-search" className="sr-only">
+              Cari nama menu
+            </label>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#57534E]"
+              aria-hidden="true"
+            />
             <input
-              type="text"
+              id="kasir-search"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama menu..."
-              className="w-full rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 py-1.5 pl-9 pr-3 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] py-1.5 pl-9 pr-3 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
             />
           </div>
         </div>
 
-        {/* Grid Katalog Menu */}
         <div className="mt-3.5 flex-1 overflow-y-auto pr-1">
           {menusLoading ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div
-                  key={n}
-                  className="h-28 animate-pulse rounded-xl border border-[#E4DFD5] bg-[#F5F2EB]/60"
-                />
-              ))}
+            <div role="status" aria-live="polite" className="space-y-3">
+              <p className="text-xs font-semibold text-[#57534E]">Memuat daftar menu...</p>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div
+                    key={n}
+                    className="h-28 rounded-[2px] border border-[#CFC7B8] bg-[#FAF8F4]"
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+            </div>
+          ) : networkError && menus.length === 0 ? (
+            <div
+              role="alert"
+              className="flex h-52 flex-col items-center justify-center rounded-[2px] border border-dashed border-[#991B1B] bg-[#FEF2F2] px-4 text-center"
+            >
+              <p className="text-sm font-bold text-[#991B1B]">
+                Gagal memuat daftar menu dari Supabase
+              </p>
+              <p className="mt-1 text-xs text-[#991B1B]">
+                Periksa koneksi internet lalu coba muat ulang.
+              </p>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="tactile-press mt-3 flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#991B1B] bg-white px-4 text-xs font-bold text-[#991B1B] hover:bg-[#991B1B] hover:text-white"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Coba Lagi</span>
+              </button>
             </div>
           ) : filteredMenus.length === 0 ? (
-            <div className="flex h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[#E4DFD5] text-center text-sm text-[#1C1917]/50">
-              <Coffee className="mb-2 h-7 w-7 text-[#1C1917]/25" />
-              <span>Menu tidak ditemukan.</span>
+            <div className="flex h-48 flex-col items-center justify-center rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 text-center text-sm text-[#57534E]">
+              <Coffee className="mb-2 h-7 w-7 text-[#57534E]" aria-hidden="true" />
+              <p className="font-semibold text-[#1C1917]">
+                {menus.length === 0
+                  ? 'Belum ada menu terdaftar.'
+                  : 'Menu tidak ditemukan untuk filter ini.'}
+              </p>
+              <p className="mt-1 text-xs text-[#57534E]">
+                {menus.length === 0
+                  ? 'Tambahkan menu lewat tab Kelola Menu (khusus akun Owner).'
+                  : 'Ubah kata kunci pencarian atau pilih kategori Semua.'}
+              </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
               {filteredMenus.map((menu) => {
                 const soldOut = Boolean(menu.is_sold_out);
                 return (
@@ -227,38 +271,42 @@ export default function KasirTab({
                     type="button"
                     disabled={soldOut}
                     onClick={() => handleMenuClick(menu)}
-                    className={`tactile-press group relative flex flex-col justify-between rounded-xl border p-3.5 text-left ${
+                    className={`tactile-press flex min-h-[112px] flex-col justify-between rounded-[2px] border p-3.5 text-left ${
                       soldOut
-                        ? 'cursor-not-allowed border-[#E4DFD5] bg-[#F5F2EB]/60 opacity-55'
-                        : 'border-[#E4DFD5] bg-white hover:border-[#B45309] hover:shadow-xs'
+                        ? 'border-[#78716C] bg-[#EAE4D7] text-[#57534E]'
+                        : 'border-[#1C1917] bg-white text-[#1C1917] hover:border-[#92400E] hover:bg-[#FAF8F4]'
                     }`}
                   >
-                    <div>
+                    <div className="w-full">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1C1917]/45">
+                        <span className="text-[11px] font-semibold text-[#57534E]">
                           {menu.category}
                         </span>
                         {soldOut ? (
-                          <span className="rounded bg-[#1C1917] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white">
+                          <span className="rounded-[2px] border border-[#1C1917] bg-[#1C1917] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white">
                             HABIS
                           </span>
                         ) : menu.has_variants ? (
-                          <span className="rounded border border-[#E4DFD5] bg-[#F5F2EB] px-1.5 py-0.5 text-[10px] font-medium text-[#1C1917]/70">
-                            Varian
+                          <span className="text-[11px] font-semibold text-[#57534E]">
+                            Hot/Iced
                           </span>
                         ) : null}
                       </div>
-                      <h4 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#1C1917]">
+                      <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#1C1917]">
                         {menu.name}
-                      </h4>
+                      </h3>
                       {menu.description && (
-                        <p className="mt-1 line-clamp-1 text-[11px] text-[#1C1917]/55">
+                        <p className="mt-1 line-clamp-1 text-[11px] text-[#57534E]">
                           {menu.description}
                         </p>
                       )}
                     </div>
 
-                    <div className="font-mono-num mt-3 text-sm font-bold text-[#B45309]">
+                    <div
+                      className={`font-mono-num mt-3 text-sm font-bold ${
+                        soldOut ? 'text-[#57534E] line-through' : 'text-[#92400E]'
+                      }`}
+                    >
                       {formatRp(menu.base_price)}
                     </div>
                   </button>
@@ -269,18 +317,18 @@ export default function KasirTab({
         </div>
       </section>
 
-      {/* RIGHT 38%: Struk / Keranjang */}
-      <section className="flex min-h-0 flex-col rounded-xl border border-[#E4DFD5] bg-white lg:w-[38%]">
-        <div className="border-b border-[#E4DFD5] p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#1C1917]">
-              Pesanan Aktif
-            </h2>
+      <section
+        aria-label="Pesanan aktif"
+        className="flex min-h-0 flex-col rounded-[2px] border border-[#1C1917] bg-white lg:w-[38%]"
+      >
+        <div className="border-b border-[#1C1917] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold text-[#1C1917]">Pesanan Aktif</h2>
             {cart.length > 0 && (
               <button
                 type="button"
                 onClick={() => setCart([])}
-                className="text-xs font-medium text-red-600 hover:underline"
+                className="min-h-[36px] text-xs font-bold text-[#991B1B] underline-offset-2 hover:underline"
               >
                 Kosongkan
               </button>
@@ -288,23 +336,36 @@ export default function KasirTab({
           </div>
 
           <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
-            <input
-              type="text"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              placeholder="Nama Pelanggan / Meja"
-              className="flex-1 rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#1C1917]/40 focus:border-[#B45309] focus:bg-white focus:outline-none"
-            />
-            <div className="grid grid-cols-2 rounded-lg border border-[#E4DFD5] bg-[#F5F2EB] p-0.5">
-              {['Dine-in', 'Takeaway'].map((type) => (
+            <div className="min-w-0 flex-1">
+              <label htmlFor="customer-name" className="sr-only">
+                Nama Pelanggan atau Meja
+              </label>
+              <input
+                id="customer-name"
+                type="text"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Nama Pelanggan / Meja"
+                className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+              />
+            </div>
+            <div
+              role="group"
+              aria-label="Tipe pesanan"
+              className="grid shrink-0 grid-cols-2 overflow-hidden rounded-[2px] border border-[#1C1917] bg-[#FAF8F4]"
+            >
+              {['Dine-in', 'Takeaway'].map((type, idx) => (
                 <button
                   key={type}
                   type="button"
+                  aria-pressed={orderType === type}
                   onClick={() => setOrderType(type)}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] px-3 text-xs font-bold transition-colors ${
+                    idx === 1 ? 'border-l border-[#1C1917]' : ''
+                  } ${
                     orderType === type
-                      ? 'bg-white text-[#1C1917] shadow-2xs'
-                      : 'text-[#1C1917]/60 hover:text-[#1C1917]'
+                      ? 'bg-[#1C1917] text-white'
+                      : 'bg-white text-[#1C1917] hover:bg-[#F5F2EB]'
                   }`}
                 >
                   {type}
@@ -314,33 +375,31 @@ export default function KasirTab({
           </div>
         </div>
 
-        {/* Cart items */}
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto px-4">
           {cart.length === 0 ? (
-            <div className="flex h-48 flex-col items-center justify-center text-center text-sm text-[#1C1917]/45">
-              <ShoppingBag className="mb-2 h-8 w-8 text-[#1C1917]/20" />
-              <p>Keranjang masih kosong</p>
-              <p className="mt-0.5 text-xs">Pilih menu di sebelah kiri untuk mulai transaksi</p>
+            <div className="flex h-48 flex-col items-center justify-center text-center text-sm text-[#57534E]">
+              <ShoppingBag className="mb-2 h-8 w-8 text-[#57534E]" aria-hidden="true" />
+              <p className="font-semibold text-[#1C1917]">Keranjang masih kosong</p>
+              <p className="mt-0.5 text-xs text-[#57534E]">
+                Pilih menu dari katalog untuk mulai transaksi
+              </p>
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[#CFC7B8]">
               {cart.map((item, idx) => {
-                const variantStr = [item.temp, item.sugar].filter(Boolean).join(' • ');
+                const variantStr = [item.temp, item.sugar].filter(Boolean).join(', ');
                 return (
-                  <div
-                    key={`${item.menu_id}-${idx}`}
-                    className="rounded-lg border border-[#E4DFD5] bg-[#FAF8F4] p-3"
-                  >
+                  <div key={`${item.menu_id}-${idx}`} className="py-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-bold text-[#1C1917]">{item.name}</div>
                         {variantStr && (
-                          <div className="mt-0.5 text-[11px] font-medium text-[#B45309]">
+                          <div className="mt-0.5 text-[11px] font-semibold text-[#92400E]">
                             {variantStr}
                           </div>
                         )}
                         {item.note && (
-                          <div className="mt-0.5 text-[11px] italic text-[#1C1917]/60">
+                          <div className="mt-0.5 text-[11px] italic text-[#57534E]">
                             Catatan: {item.note}
                           </div>
                         )}
@@ -348,33 +407,33 @@ export default function KasirTab({
                       <button
                         type="button"
                         onClick={() => removeItem(idx)}
-                        className="rounded p-1 text-[#1C1917]/40 hover:bg-red-50 hover:text-red-600"
-                        aria-label="Hapus item"
+                        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[2px] text-[#57534E] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
+                        aria-label={`Hapus ${item.name}`}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
 
-                    <div className="mt-2.5 flex items-center justify-between">
+                    <div className="mt-2 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => updateItemQty(idx, -1)}
-                          className="tactile-press flex h-7 w-7 items-center justify-center rounded-md border border-[#E4DFD5] bg-white text-[#1C1917] hover:bg-[#F5F2EB]"
-                          aria-label="Kurangi qty"
+                          className="tactile-press flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
+                          aria-label={`Kurangi jumlah ${item.name}`}
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-4 w-4" aria-hidden="true" />
                         </button>
-                        <span className="font-mono-num w-7 text-center text-xs font-bold">
+                        <span className="font-mono-num w-8 text-center text-sm font-bold text-[#1C1917]">
                           {item.qty}
                         </span>
                         <button
                           type="button"
                           onClick={() => updateItemQty(idx, 1)}
-                          className="tactile-press flex h-7 w-7 items-center justify-center rounded-md border border-[#E4DFD5] bg-white text-[#1C1917] hover:bg-[#F5F2EB]"
-                          aria-label="Tambah qty"
+                          className="tactile-press flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
+                          aria-label={`Tambah jumlah ${item.name}`}
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
 
@@ -389,10 +448,9 @@ export default function KasirTab({
           )}
         </div>
 
-        {/* Cart Footer */}
-        <div className="border-t border-[#E4DFD5] bg-[#FAF8F4] p-4 rounded-b-xl">
+        <div className="border-t-2 border-[#1C1917] bg-[#FAF8F4] p-4">
           <div className="mb-3 flex items-baseline justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1C1917]/65">
+            <span className="text-xs font-bold uppercase tracking-wide text-[#57534E]">
               Total ({totalQty} item)
             </span>
             <span className="font-mono-num text-xl font-extrabold text-[#1C1917]">
@@ -405,18 +463,19 @@ export default function KasirTab({
               type="button"
               disabled={cart.length === 0}
               onClick={onHoldBill}
-              className="tactile-press flex items-center justify-center gap-1.5 rounded-lg border border-[#E4DFD5] bg-white px-3.5 py-3 text-xs font-semibold text-[#1C1917] hover:bg-[#F5F2EB] disabled:cursor-not-allowed disabled:opacity-45"
+              className="tactile-press flex min-h-[48px] items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-white px-4 text-xs font-bold text-[#1C1917] hover:bg-[#F5F2EB] disabled:opacity-45"
             >
-              <PauseCircle className="h-4 w-4 text-[#B45309]" />
+              <PauseCircle className="h-4 w-4 text-[#92400E]" aria-hidden="true" />
               <span>Tahan</span>
             </button>
             <button
               type="button"
               disabled={cart.length === 0}
               onClick={() => setShowPayment(true)}
-              className="tactile-press flex-1 rounded-lg bg-[#B45309] py-3 text-sm font-bold text-white hover:bg-[#92400E] disabled:cursor-not-allowed disabled:opacity-45"
+              className="tactile-press flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-[#B45309] px-4 text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-45"
             >
-              Bayar • <span className="font-mono-num">{formatRp(totalAmount)}</span>
+              <span>Bayar</span>
+              <span className="font-mono-num">{formatRp(totalAmount)}</span>
             </button>
           </div>
         </div>

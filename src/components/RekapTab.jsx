@@ -34,8 +34,11 @@ export default function RekapTab({
   const [copiedWA, setCopiedWA] = useState(false);
   const [exporting, setExporting] = useState(false);
 
+  const effectiveFilterMode =
+    filterMode === 'active_shift' && activeShift ? 'active_shift' : 'date';
+
   const filteredData = useMemo(() => {
-    if (filterMode === 'active_shift' && activeShift) {
+    if (effectiveFilterMode === 'active_shift' && activeShift) {
       return {
         txs: transactions.filter((t) => t.shift_id === activeShift.id),
         pcs: pettyCash.filter((p) => p.shift_id === activeShift.id),
@@ -55,7 +58,7 @@ export default function RekapTab({
       shiftForReport: matchingShift,
       periodLabel: formatDateLong(selectedDate),
     };
-  }, [filterMode, selectedDate, transactions, pettyCash, activeShift, recentShifts]);
+  }, [effectiveFilterMode, selectedDate, transactions, pettyCash, activeShift, recentShifts]);
 
   const metrics = useMemo(() => {
     const tunaiSales = filteredData.txs
@@ -123,7 +126,7 @@ export default function RekapTab({
   async function handleExportExcel() {
     setExporting(true);
     try {
-      const safeDate = filterMode === 'active_shift' ? toLocalDateKey() : selectedDate;
+      const safeDate = effectiveFilterMode === 'active_shift' ? toLocalDateKey() : selectedDate;
       await exportRekapExcel({
         periodLabel: filteredData.periodLabel,
         transactions: filteredData.txs,
@@ -143,15 +146,21 @@ export default function RekapTab({
 
   return (
     <div className="space-y-5">
-      {/* Toolbar: Filter + Refresh + Export */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4DFD5] bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#1C1917] bg-white p-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex rounded-lg border border-[#E4DFD5] bg-[#F5F2EB] p-0.5 text-xs font-semibold">
+          <div
+            role="group"
+            aria-label="Filter periode laporan"
+            className="flex overflow-hidden rounded-[2px] border border-[#1C1917] bg-[#FAF8F4] text-xs font-bold"
+          >
             <button
               type="button"
+              aria-pressed={effectiveFilterMode === 'date'}
               onClick={() => setFilterMode('date')}
-              className={`rounded-md px-3 py-1.5 ${
-                filterMode === 'date' ? 'bg-white text-[#1C1917] shadow-2xs' : 'text-[#1C1917]/65'
+              className={`min-h-[44px] px-3.5 ${
+                effectiveFilterMode === 'date'
+                  ? 'bg-[#1C1917] text-white'
+                  : 'bg-white text-[#1C1917] hover:bg-[#F5F2EB]'
               }`}
             >
               Per Tanggal
@@ -159,24 +168,31 @@ export default function RekapTab({
             <button
               type="button"
               disabled={!activeShift}
+              aria-pressed={effectiveFilterMode === 'active_shift'}
               onClick={() => setFilterMode('active_shift')}
-              className={`rounded-md px-3 py-1.5 disabled:opacity-40 ${
-                filterMode === 'active_shift'
-                  ? 'bg-white text-[#1C1917] shadow-2xs'
-                  : 'text-[#1C1917]/65'
+              className={`min-h-[44px] border-l border-[#1C1917] px-3.5 disabled:opacity-45 ${
+                effectiveFilterMode === 'active_shift'
+                  ? 'bg-[#1C1917] text-white'
+                  : 'bg-white text-[#1C1917] hover:bg-[#F5F2EB]'
               }`}
             >
               Shift Aktif
             </button>
           </div>
 
-          {filterMode === 'date' && (
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="font-mono-num rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-1.5 text-xs font-semibold text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none"
-            />
+          {effectiveFilterMode === 'date' && (
+            <div>
+              <label htmlFor="rekap-date" className="sr-only">
+                Pilih tanggal laporan
+              </label>
+              <input
+                id="rekap-date"
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="font-mono-num min-h-[44px] rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-1.5 text-xs font-bold text-[#1C1917] focus:border-[#92400E] focus:bg-white"
+              />
+            </div>
           )}
         </div>
 
@@ -185,144 +201,163 @@ export default function RekapTab({
             type="button"
             onClick={onRefresh}
             disabled={refreshing}
-            className="tactile-press flex items-center gap-1.5 rounded-lg border border-[#E4DFD5] bg-white px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:bg-[#F5F2EB]"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#78716C] bg-white px-3.5 text-xs font-bold text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#B45309]' : ''}`} />
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#92400E]' : ''}`}
+              aria-hidden="true"
+            />
             <span>Refresh Data</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyRekapWA}
-            className="tactile-press flex items-center gap-1.5 rounded-lg border border-[#B45309] bg-[#B45309]/10 px-3.5 py-2 text-xs font-semibold text-[#B45309] hover:bg-[#B45309]/15"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#92400E] bg-[#F8EEE6] px-3.5 text-xs font-bold text-[#92400E] hover:bg-[#F4E5DA]"
           >
-            {copiedWA ? <Check className="h-3.5 w-3.5 text-[#15803D]" /> : <Copy className="h-3.5 w-3.5" />}
-            <span>{copiedWA ? 'Tersalin!' : 'Salin Rekap WA'}</span>
+            {copiedWA ? (
+              <Check className="h-3.5 w-3.5 text-[#166534]" aria-hidden="true" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className={copiedWA ? 'text-[#166534]' : ''}>
+              {copiedWA ? 'Tersalin' : 'Salin Rekap WA'}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleExportExcel}
             disabled={exporting}
-            className="tactile-press flex items-center gap-1.5 rounded-lg bg-[#15803D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#166534] disabled:opacity-50"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-[#15803D] px-4 text-xs font-bold text-white hover:bg-[#166534] disabled:opacity-50"
           >
             {exporting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <FileSpreadsheet className="h-3.5 w-3.5" />
+              <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>Export Excel (.xlsx)</span>
           </button>
         </div>
       </div>
 
-      {/* 4 Kartu Metrik */}
-      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#1C1917]/60">
+      {/* Ringkasan angka dalam satu pita buku besar bergaris tegas */}
+      <div className="grid grid-cols-1 rounded-[2px] border-2 border-[#1C1917] bg-white sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-b border-[#1C1917] bg-[#FAF8F4] p-4 sm:border-r lg:border-b-0">
+          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
             <span>Total Omzet</span>
-            <TrendingUp className="h-4 w-4 text-[#B45309]" />
+            <TrendingUp className="h-4 w-4 text-[#92400E]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#1C1917]">
+          <div className="font-mono-num mt-2 text-2xl font-extrabold text-[#1C1917]">
             {formatRp(metrics.totalOmzet)}
           </div>
-          <div className="mt-1 text-[11px] text-[#1C1917]/55">
+          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
             {filteredData.txs.length} transaksi tercatat
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#1C1917]/60">
+        <div className="border-b border-[#1C1917] p-4 lg:border-b-0 lg:border-r">
+          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
             <span>Tunai Laci</span>
-            <Banknote className="h-4 w-4 text-[#15803D]" />
+            <Banknote className="h-4 w-4 text-[#166534]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#15803D]">
+          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#166534]">
             {formatRp(metrics.tunaiSales)}
           </div>
-          <div className="mt-1 text-[11px] text-[#1C1917]/55">Penjualan tunai masuk laci</div>
+          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+            Penjualan tunai masuk laci
+          </div>
         </div>
 
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#1C1917]/60">
+        <div className="border-b border-[#1C1917] p-4 sm:border-b-0 sm:border-r">
+          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
             <span>Non-Tunai QRIS</span>
-            <QrCode className="h-4 w-4 text-[#1C1917]/70" />
+            <QrCode className="h-4 w-4 text-[#1C1917]" aria-hidden="true" />
           </div>
           <div className="font-mono-num mt-2 text-xl font-extrabold text-[#1C1917]">
             {formatRp(metrics.qrisSales)}
           </div>
-          <div className="mt-1 text-[11px] text-[#1C1917]/55">Terpisah dari laci tunai</div>
+          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+            Terpisah dari laci tunai
+          </div>
         </div>
 
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#1C1917]/60">
+        <div className="p-4">
+          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
             <span>Total Kas Keluar</span>
-            <ArrowDownCircle className="h-4 w-4 text-red-600" />
+            <ArrowDownCircle className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-red-700">
+          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#991B1B]">
             {formatRp(metrics.totalPettyCash)}
           </div>
-          <div className="mt-1 text-[11px] text-[#1C1917]/55">
+          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
             {filteredData.pcs.length} catatan petty cash
           </div>
         </div>
       </div>
 
-      {/* Log Transaksi + Menu Terlaris */}
       <div className="grid gap-5 lg:grid-cols-3">
-        {/* Log Transaksi Harian */}
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-5 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
-            <div>
-              <h3 className="text-sm font-bold text-[#1C1917]">Log Transaksi</h3>
-              <p className="text-xs text-[#1C1917]/55">
-                Klik baris transaksi untuk melihat atau menyalin ulang struk digital
-              </p>
-            </div>
+        <div className="rounded-[2px] border border-[#1C1917] bg-white p-5 lg:col-span-2">
+          <div className="mb-3">
+            <h2 className="text-sm font-extrabold text-[#1C1917]">Log Transaksi</h2>
+            <p className="text-xs text-[#57534E]">
+              Klik baris atau nomor struk untuk melihat dan menyalin ulang struk digital
+            </p>
           </div>
 
           {filteredData.txs.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E4DFD5] py-12 text-center text-xs text-[#1C1917]/50">
-              Belum ada transaksi pada periode ini.
+            <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
+              Belum ada transaksi pada periode ini. Pilih tanggal lain atau klik Refresh Data.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-[#E4DFD5]">
+            <div className="overflow-x-auto rounded-[2px] border border-[#1C1917]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F5F2EB] text-[#1C1917]/70">
+                <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
                   <tr>
-                    <th className="px-3.5 py-2.5 font-semibold">No. Struk</th>
-                    <th className="px-3.5 py-2.5 font-semibold">Waktu</th>
-                    <th className="px-3.5 py-2.5 font-semibold">Pelanggan</th>
-                    <th className="px-3.5 py-2.5 font-semibold">Metode</th>
-                    <th className="px-3.5 py-2.5 text-right font-semibold">Total</th>
+                    <th className="px-3.5 py-2.5 font-bold">No. Struk</th>
+                    <th className="px-3.5 py-2.5 font-bold">Waktu</th>
+                    <th className="px-3.5 py-2.5 font-bold">Pelanggan</th>
+                    <th className="px-3.5 py-2.5 font-bold">Metode</th>
+                    <th className="px-3.5 py-2.5 text-right font-bold">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4DFD5]">
+                <tbody className="divide-y divide-[#CFC7B8]">
                   {filteredData.txs.map((tx) => (
                     <tr
                       key={tx.id}
                       onClick={() => onSelectTransaction(tx)}
                       className="cursor-pointer transition-colors hover:bg-[#FAF8F4]"
                     >
-                      <td className="font-mono-num px-3.5 py-2.5 font-semibold text-[#B45309]">
-                        {tx.receipt_no}
+                      <td className="px-3.5 py-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectTransaction(tx);
+                          }}
+                          aria-label={`Buka struk ${tx.receipt_no}`}
+                          className="font-mono-num min-h-[36px] text-left font-bold text-[#92400E] underline-offset-2 hover:underline"
+                        >
+                          {tx.receipt_no}
+                        </button>
                       </td>
-                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-[#1C1917]/70">
+                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-[#57534E]">
                         {formatDateTime(tx.created_at)}
                       </td>
                       <td className="px-3.5 py-2.5">
-                        <span className="font-medium text-[#1C1917]">
+                        <span className="font-semibold text-[#1C1917]">
                           {tx.customer_name || 'Tamu'}
                         </span>
-                        <span className="ml-1.5 text-[10px] text-[#1C1917]/50">
+                        <span className="ml-1.5 text-[11px] text-[#57534E]">
                           ({tx.order_type})
                         </span>
                       </td>
                       <td className="px-3.5 py-2.5">
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                          className={`inline-block rounded-[2px] border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                             tx.payment_method === 'Tunai'
-                              ? 'bg-[#15803D]/10 text-[#15803D]'
-                              : 'bg-[#1C1917]/10 text-[#1C1917]'
+                              ? 'border-[#166534] bg-[#E8F2EC] text-[#166534]'
+                              : 'border-[#57534E] bg-[#EAE4D7] text-[#1C1917]'
                           }`}
                         >
                           {tx.payment_method}
@@ -339,42 +374,40 @@ export default function RekapTab({
           )}
         </div>
 
-        {/* Menu Terlaris */}
-        <div className="rounded-xl border border-[#E4DFD5] bg-white p-5">
-          <h3 className="mb-1 text-sm font-bold text-[#1C1917]">Menu Terlaris</h3>
-          <p className="mb-3 text-xs text-[#1C1917]/55">Urutan penjualan terbanyak</p>
+        <div className="rounded-[2px] border border-[#1C1917] bg-white p-5">
+          <h2 className="mb-1 text-sm font-extrabold text-[#1C1917]">Menu Terlaris</h2>
+          <p className="mb-3 border-b border-[#1C1917] pb-3 text-xs text-[#57534E]">
+            Urutan jumlah terjual terbanyak
+          </p>
 
           {topMenus.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E4DFD5] py-12 text-center text-xs text-[#1C1917]/50">
-              Belum ada data menu terjual.
+            <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
+              Belum ada menu terjual pada periode ini.
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <ol className="divide-y divide-[#CFC7B8]">
               {topMenus.map((m, idx) => (
-                <div
-                  key={m.menu_id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[#E4DFD5] bg-[#FAF8F4] px-3 py-2.5"
-                >
+                <li key={m.menu_id} className="flex items-center justify-between gap-2 py-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1C1917] text-[11px] font-bold text-white">
+                    <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-[#1C1917] bg-[#1C1917] text-[11px] font-bold text-white">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">
                       <div className="truncate text-xs font-bold text-[#1C1917]">{m.name}</div>
-                      <div className="text-[11px] text-[#1C1917]/55">{m.category}</div>
+                      <div className="text-[11px] text-[#57534E]">{m.category}</div>
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-mono-num text-xs font-bold text-[#B45309]">
+                    <div className="font-mono-num text-xs font-bold text-[#92400E]">
                       {m.qty} cup
                     </div>
-                    <div className="font-mono-num text-[11px] text-[#1C1917]/65">
+                    <div className="font-mono-num text-[11px] text-[#57534E]">
                       {formatRp(m.revenue)}
                     </div>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           )}
         </div>
       </div>

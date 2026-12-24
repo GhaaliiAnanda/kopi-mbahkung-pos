@@ -1,86 +1,105 @@
-import { X, Trash2, ArrowUpRight, Clock } from 'lucide-react';
+import { useEffect } from 'react';
+import { X, Trash2, Clock } from 'lucide-react';
 import { formatRp, formatTime } from '../lib/format';
 
 export default function OpenBillsModal({ bills, onClose, onLoadBill, onDeleteBill }) {
+  useEffect(() => {
+    function onKeyDown(e) {
+      if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/50 p-4">
-      <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border border-[#E4DFD5] bg-white shadow-lg">
-        <div className="flex items-center justify-between border-b border-[#E4DFD5] px-5 py-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="open-bills-title"
+        onClick={(e) => e.stopPropagation()}
+        className="paper-overlay flex max-h-[85dvh] w-full max-w-lg flex-col rounded-[2px] bg-white"
+      >
+        <div className="flex items-center justify-between border-b-2 border-[#1C1917] px-5 py-4">
           <div>
-            <h3 className="text-base font-bold text-[#1C1917]">Open Bill (Ditahan)</h3>
-            <p className="text-xs text-[#1C1917]/60">
+            <h2 id="open-bills-title" className="text-base font-extrabold text-[#1C1917]">
+              Open Bill (Ditahan)
+            </h2>
+            <p className="text-xs text-[#57534E]">
               Tersimpan lokal di perangkat kasir ini ({bills.length} pesanan)
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#1C1917]/50 hover:bg-[#F5F2EB] hover:text-[#1C1917]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-transparent text-[#57534E] hover:border-[#1C1917] hover:bg-[#F5F2EB] hover:text-[#1C1917]"
             aria-label="Tutup daftar open bill"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-2.5 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto px-5 py-3">
           {bills.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#E4DFD5] py-10 text-center text-sm text-[#1C1917]/50">
-              Belum ada pesanan yang ditahan.
+            <div className="my-4 rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-10 text-center text-sm text-[#57534E]">
+              Belum ada pesanan yang ditahan. Gunakan tombol Tahan pada keranjang kasir untuk menyimpan pesanan sementara.
             </div>
           ) : (
-            bills.map((bill) => {
-              const total = (bill.items || []).reduce(
-                (sum, it) => sum + it.unit_price * it.qty,
-                0
-              );
-              const totalQty = (bill.items || []).reduce((sum, it) => sum + it.qty, 0);
-              return (
-                <div
-                  key={bill.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[#E4DFD5] bg-[#FAF8F4] p-3.5"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="truncate font-semibold text-[#1C1917]">
-                        {bill.customerName || 'Tamu'}
-                      </span>
-                      <span className="rounded bg-[#E4DFD5]/70 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#1C1917]/75">
-                        {bill.orderType}
-                      </span>
+            <div className="divide-y divide-[#CFC7B8]">
+              {bills.map((bill) => {
+                const total = (bill.items || []).reduce(
+                  (sum, it) => sum + it.unit_price * it.qty,
+                  0
+                );
+                const totalQty = (bill.items || []).reduce((sum, it) => sum + it.qty, 0);
+                return (
+                  <div key={bill.id} className="flex items-center justify-between gap-3 py-3.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="truncate font-bold text-[#1C1917]">
+                          {bill.customerName || 'Tamu'}
+                        </span>
+                        <span className="rounded-[2px] border border-[#78716C] bg-[#F5F2EB] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#1C1917]">
+                          {bill.orderType}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#57534E]">
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          {formatTime(bill.heldAt)}
+                        </span>
+                        <span>{totalQty} item</span>
+                        <span className="font-mono-num font-bold text-[#1C1917]">
+                          {formatRp(total)}
+                        </span>
+                      </div>
                     </div>
-                    <div className="mt-1 flex items-center gap-3 text-xs text-[#1C1917]/60">
-                      <span className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {formatTime(bill.heldAt)}
-                      </span>
-                      <span>{totalQty} item</span>
-                      <span className="font-mono-num font-semibold text-[#1C1917]">
-                        {formatRp(total)}
-                      </span>
-                    </div>
-                  </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => onDeleteBill(bill.id)}
-                      className="rounded-lg border border-[#E4DFD5] bg-white p-2 text-[#1C1917]/50 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                      title="Hapus open bill"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onLoadBill(bill)}
-                      className="tactile-press flex items-center gap-1 rounded-lg bg-[#B45309] px-3 py-2 text-xs font-semibold text-white hover:bg-[#92400E]"
-                    >
-                      <span>Muat</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onDeleteBill(bill.id)}
+                        aria-label={`Hapus open bill ${bill.customerName || 'Tamu'}`}
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#78716C] bg-white text-[#57534E] hover:border-[#991B1B] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
+                        title="Hapus open bill"
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onLoadBill(bill)}
+                        className="tactile-press min-h-[44px] rounded-[2px] border border-[#1C1917] bg-[#B45309] px-4 text-xs font-bold text-white hover:bg-[#92400E]"
+                      >
+                        Muat
+                      </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })}
+            </div>
           )}
         </div>
       </div>

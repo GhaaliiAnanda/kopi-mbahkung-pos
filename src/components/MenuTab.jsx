@@ -55,7 +55,10 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
 
   async function handleSavePrice(menu) {
     const raw = priceEdits[menu.id];
-    if (raw === undefined) return;
+    if (raw === undefined || String(raw).trim() === '') {
+      showToast('Nominal harga tidak boleh kosong.', 'error');
+      return;
+    }
     const nextPrice = Number(String(raw).replace(/\D/g, ''));
     if (Number.isNaN(nextPrice) || nextPrice < 0) {
       showToast('Nominal harga tidak valid.', 'error');
@@ -122,15 +125,14 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
-      {/* Form Tambah Menu */}
-      <div className="rounded-xl border border-[#E4DFD5] bg-white p-5 lg:self-start">
-        <h2 className="border-b border-[#E4DFD5] pb-3 text-sm font-bold text-[#1C1917]">
+      <div className="rounded-[2px] border border-[#1C1917] bg-white p-5 lg:self-start">
+        <h2 className="border-b border-[#1C1917] pb-3 text-sm font-extrabold text-[#1C1917]">
           Tambah Menu Baru
         </h2>
 
         <form onSubmit={handleAddMenu} className="mt-4 space-y-3.5">
           <div>
-            <label htmlFor="menu-name" className="mb-1 block text-xs font-semibold text-[#1C1917]/80">
+            <label htmlFor="menu-name" className="mb-1 block text-xs font-bold text-[#1C1917]">
               Nama Menu
             </label>
             <input
@@ -139,20 +141,20 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Kopi Susu Gula Aren"
-              className="w-full rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-2 text-sm text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="menu-cat" className="mb-1 block text-xs font-semibold text-[#1C1917]/80">
+              <label htmlFor="menu-cat" className="mb-1 block text-xs font-bold text-[#1C1917]">
                 Kategori
               </label>
               <select
                 id="menu-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-2 text-sm text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] focus:border-[#92400E] focus:bg-white"
               >
                 {MENU_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -163,7 +165,7 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
             </div>
 
             <div>
-              <label htmlFor="menu-price" className="mb-1 block text-xs font-semibold text-[#1C1917]/80">
+              <label htmlFor="menu-price" className="mb-1 block text-xs font-bold text-[#1C1917]">
                 Harga Dasar (Rp)
               </label>
               <input
@@ -173,13 +175,13 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                 value={basePrice}
                 onChange={(e) => setBasePrice(e.target.value.replace(/\D/g, ''))}
                 placeholder="18000"
-                className="font-mono-num w-full rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-2 text-sm font-semibold text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none"
+                className="font-mono-num min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm font-bold text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="menu-desc" className="mb-1 block text-xs font-semibold text-[#1C1917]/80">
+            <label htmlFor="menu-desc" className="mb-1 block text-xs font-bold text-[#1C1917]">
               Deskripsi 1 Baris (Opsional)
             </label>
             <input
@@ -189,18 +191,22 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Espresso house blend + susu segar + gula aren"
-              className="w-full rounded-lg border border-[#E4DFD5] bg-[#F5F2EB]/40 px-3 py-2 text-sm text-[#1C1917] focus:border-[#B45309] focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
             />
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[#E4DFD5] bg-[#FAF8F4] px-3 py-2.5">
+          <label
+            htmlFor="menu-has-variants"
+            className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2"
+          >
             <input
+              id="menu-has-variants"
               type="checkbox"
               checked={hasVariants}
               onChange={(e) => setHasVariants(e.target.checked)}
-              className="h-4 w-4 rounded border-[#D6CFC2] accent-[#B45309]"
+              className="h-4 w-4 accent-[#92400E]"
             />
-            <span className="text-xs font-semibold text-[#1C1917]">
+            <span className="text-xs font-bold text-[#1C1917]">
               Varian Hot/Iced & Sugar Level
             </span>
           </label>
@@ -208,50 +214,49 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
           <button
             type="submit"
             disabled={adding}
-            className="tactile-press flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] py-2.5 text-sm font-semibold text-white hover:bg-[#92400E] disabled:opacity-50"
+            className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#1C1917] bg-[#B45309] py-2.5 text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-50"
           >
             {adding ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
             )}
             <span>Simpan Menu</span>
           </button>
         </form>
       </div>
 
-      {/* Tabel Daftar Menu */}
-      <div className="rounded-xl border border-[#E4DFD5] bg-white p-5 lg:col-span-2">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-[#1C1917]">Daftar Menu ({menus.length})</h2>
-            <p className="text-xs text-[#1C1917]/55">
-              Ubah harga langsung pada kolom harga atau ganti status tersedia / habis
-            </p>
-          </div>
+      <div className="min-w-0 rounded-[2px] border border-[#1C1917] bg-white p-5 lg:col-span-2">
+        <div className="mb-3">
+          <h2 className="text-sm font-extrabold text-[#1C1917]">Daftar Menu ({menus.length})</h2>
+          <p className="text-xs text-[#57534E]">
+            Ubah harga langsung pada kolom harga lalu tekan Enter atau tombol centang, atau ganti status tersedia / habis
+          </p>
         </div>
 
         {menus.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#E4DFD5] py-12 text-center text-xs text-[#1C1917]/50">
-            Belum ada menu terdaftar. Tambahkan menu melalui formulir di sebelah kiri.
+          <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
+            Belum ada menu terdaftar. Tambahkan menu melalui formulir Tambah Menu Baru.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[#E4DFD5]">
+          <div className="overflow-x-auto rounded-[2px] border border-[#1C1917]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F5F2EB] text-[#1C1917]/70">
+              <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
                 <tr>
-                  <th className="px-3.5 py-2.5 font-semibold">Nama Menu</th>
-                  <th className="px-3.5 py-2.5 font-semibold">Kategori</th>
-                  <th className="px-3.5 py-2.5 font-semibold">Harga Dasar</th>
-                  <th className="px-3.5 py-2.5 text-center font-semibold">Status</th>
-                  <th className="w-12 px-3 py-2.5 text-right font-semibold">Hapus</th>
+                  <th className="px-3.5 py-2.5 font-bold">Nama Menu</th>
+                  <th className="px-3.5 py-2.5 font-bold">Kategori</th>
+                  <th className="px-3.5 py-2.5 font-bold">Harga Dasar</th>
+                  <th className="px-3.5 py-2.5 text-center font-bold">Status</th>
+                  <th className="w-14 px-3 py-2.5 text-right font-bold">Hapus</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4DFD5]">
+              <tbody className="divide-y divide-[#CFC7B8]">
                 {menus.map((menu) => {
                   const editedVal = priceEdits[menu.id];
                   const isEdited =
-                    editedVal !== undefined && Number(editedVal) !== Number(menu.base_price);
+                    editedVal !== undefined &&
+                    editedVal !== '' &&
+                    Number(editedVal) !== Number(menu.base_price);
                   const isBusy = busyId === menu.id;
 
                   return (
@@ -259,17 +264,17 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                       <td className="px-3.5 py-2.5">
                         <div className="font-bold text-[#1C1917]">{menu.name}</div>
                         {menu.description && (
-                          <div className="max-w-xs truncate text-[11px] text-[#1C1917]/55">
+                          <div className="max-w-xs truncate text-[11px] text-[#57534E]">
                             {menu.description}
                           </div>
                         )}
-                        <div className="mt-0.5 text-[10px] text-[#1C1917]/45">
-                          {menu.has_variants ? 'Dengan Varian Hot/Iced' : 'Tanpa Varian'}
+                        <div className="mt-0.5 text-[11px] text-[#57534E]">
+                          {menu.has_variants ? 'Varian Hot/Iced' : 'Tanpa varian'}
                         </div>
                       </td>
 
                       <td className="px-3.5 py-2.5">
-                        <span className="rounded bg-[#F5F2EB] px-2 py-0.5 font-semibold text-[#1C1917]/80">
+                        <span className="inline-block rounded-[2px] border border-[#78716C] bg-[#F5F2EB] px-2 py-0.5 font-semibold text-[#1C1917]">
                           {menu.category}
                         </span>
                       </td>
@@ -293,20 +298,21 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                               }
                             }}
                             aria-label={`Harga ${menu.name}`}
-                            className="font-mono-num w-24 rounded border border-[#E4DFD5] bg-white px-2 py-1 text-xs font-semibold text-[#1C1917] focus:border-[#B45309] focus:outline-none"
+                            className="font-mono-num min-h-[44px] w-24 rounded-[2px] border border-[#78716C] bg-white px-2 text-xs font-bold text-[#1C1917] focus:border-[#92400E]"
                           />
                           {isEdited ? (
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleSavePrice(menu)}
-                              className="rounded bg-[#15803D] p-1 text-white hover:bg-[#166534]"
+                              aria-label={`Simpan harga ${menu.name}`}
+                              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#1C1917] bg-[#15803D] text-white hover:bg-[#166534]"
                               title="Simpan harga"
                             >
-                              <Check className="h-3.5 w-3.5" />
+                              <Check className="h-4 w-4" aria-hidden="true" />
                             </button>
                           ) : (
-                            <span className="font-mono-num hidden text-[11px] text-[#1C1917]/45 sm:inline">
+                            <span className="font-mono-num hidden text-[11px] font-medium text-[#57534E] sm:inline">
                               {formatRp(menu.base_price)}
                             </span>
                           )}
@@ -317,11 +323,13 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                         <button
                           type="button"
                           disabled={isBusy}
+                          aria-pressed={Boolean(menu.is_sold_out)}
+                          aria-label={`Ubah status ${menu.name}, saat ini ${menu.is_sold_out ? 'habis' : 'tersedia'}`}
                           onClick={() => handleToggleSoldOut(menu)}
-                          className={`tactile-press rounded-full px-3 py-1 text-[10px] font-bold tracking-wide ${
+                          className={`tactile-press min-h-[44px] rounded-[2px] border px-3 text-[11px] font-bold uppercase tracking-wide ${
                             menu.is_sold_out
-                              ? 'bg-[#1C1917] text-white'
-                              : 'bg-[#15803D]/15 text-[#15803D] hover:bg-[#15803D]/25'
+                              ? 'border-[#1C1917] bg-[#1C1917] text-white hover:bg-[#44403C]'
+                              : 'border-[#166534] bg-[#E8F2EC] text-[#166534] hover:bg-[#DCECE2]'
                           }`}
                         >
                           {menu.is_sold_out ? 'HABIS' : 'TERSEDIA'}
@@ -333,10 +341,11 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleDeleteMenu(menu)}
-                          className="rounded p-1.5 text-[#1C1917]/40 hover:bg-red-50 hover:text-red-600"
+                          aria-label={`Hapus menu ${menu.name}`}
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] text-[#57534E] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
                           title="Hapus menu"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </td>
                     </tr>

@@ -13,37 +13,73 @@
     color: #1C1917;
   }
 
+  /* Interactive pointer affordance (Tailwind v4 preflight resets buttons to default) */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="date"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #92400E;
+    outline-offset: 2px;
+  }
+
   .font-mono-num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Tactile paper card & scrollbar polish */
-.tactile-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E4DFD5;
+.tactile-press {
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
-.tactile-press {
-  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
-}
 .tactile-press:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-/* Custom thin scrollbars */
+.paper-overlay {
+  border: 2px solid #1C1917;
+  box-shadow: 4px 4px 0 #1C1917;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press,
+  .animate-spin {
+    transition: none !important;
+    animation: none !important;
+  }
+  .tactile-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Scrollbar tuned to unbleached paper and espresso ink */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #F5F2EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6CFC2;
-  border-radius: 9999px;
+  background: #78716C;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8AF9F;
+  background: #1C1917;
 }
