@@ -8,8 +8,9 @@ import {
   Receipt,
   Loader2,
   WifiOff,
+  AlertCircle,
 } from 'lucide-react';
-import { supabase } from './lib/supabase';
+import { supabase, supabaseInitError } from './lib/supabase';
 import LoginView from './components/LoginView';
 import KasirTab from './components/KasirTab';
 import ShiftTab from './components/ShiftTab';
@@ -86,6 +87,11 @@ export default function App() {
 
   // Auth lifecycle
   useEffect(() => {
+    if (!supabase) {
+      setAuthLoading(false);
+      return undefined;
+    }
+
     let mounted = true;
     supabase.auth.getSession().then(({ data, error }) => {
       if (!mounted) return;
@@ -110,7 +116,7 @@ export default function App() {
 
   const fetchAllData = useCallback(
     async (silent = false) => {
-      if (!userId) return;
+      if (!userId || !supabase) return;
       setDataLoading(true);
       setNetworkError(false);
       try {
@@ -236,6 +242,39 @@ export default function App() {
     setShifts([]);
     setTransactions([]);
     setPettyCash([]);
+  }
+
+  if (supabaseInitError || !supabase) {
+    return (
+      <main className="flex min-h-dvh items-center justify-center bg-[#F5F2EB] px-4 py-8 text-[#1C1917]">
+        <div
+          role="alert"
+          className="w-full max-w-md rounded-[2px] border-2 border-[#1C1917] bg-white p-6"
+        >
+          <div className="flex items-start gap-3 border-b border-[#1C1917] pb-4">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#991B1B]" aria-hidden="true" />
+            <div>
+              <h1 className="text-base font-extrabold text-[#1C1917]">
+                Konfigurasi Supabase Bermasalah
+              </h1>
+              <p className="mt-1 text-xs text-[#57534E]">
+                Aplikasi tidak bisa terhubung ke server karena environment variable belum benar.
+              </p>
+            </div>
+          </div>
+
+          <p className="font-mono-num mt-4 break-words rounded-[2px] border border-[#991B1B] bg-[#FEF2F2] p-3 text-xs text-[#991B1B]">
+            {supabaseInitError || 'Koneksi Supabase tidak tersedia.'}
+          </p>
+
+          <p className="mt-3 text-xs text-[#57534E]">
+            Periksa <span className="font-mono-num font-bold text-[#1C1917]">VITE_SUPABASE_URL</span> dan{' '}
+            <span className="font-mono-num font-bold text-[#1C1917]">VITE_SUPABASE_ANON_KEY</span> di file{' '}
+            <span className="font-mono-num font-bold text-[#1C1917]">.env</span> atau pengaturan Environment Variables di Vercel, lalu deploy ulang.
+          </p>
+        </div>
+      </main>
+    );
   }
 
   if (authLoading) {
