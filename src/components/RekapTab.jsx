@@ -145,22 +145,22 @@ export default function RekapTab({
   }
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#1C1917] bg-white p-4">
+    <div className="space-y-4">
+      <div className="ios-card flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <div
             role="group"
             aria-label="Filter periode laporan"
-            className="flex overflow-hidden rounded-[2px] border border-[#1C1917] bg-[#FAF8F4] text-xs font-bold"
+            className="ios-segmented flex text-[13px] font-semibold"
           >
             <button
               type="button"
               aria-pressed={effectiveFilterMode === 'date'}
               onClick={() => setFilterMode('date')}
-              className={`min-h-[44px] px-3.5 ${
+              className={`min-h-[40px] px-3.5 ${
                 effectiveFilterMode === 'date'
-                  ? 'bg-[#1C1917] text-white'
-                  : 'bg-white text-[#1C1917] hover:bg-[#F5F2EB]'
+                  ? 'ios-segmented-active'
+                  : 'rounded-[7px] text-[#5C5C62] hover:text-[#1C1C1E]'
               }`}
             >
               Per Tanggal
@@ -170,10 +170,10 @@ export default function RekapTab({
               disabled={!activeShift}
               aria-pressed={effectiveFilterMode === 'active_shift'}
               onClick={() => setFilterMode('active_shift')}
-              className={`min-h-[44px] border-l border-[#1C1917] px-3.5 disabled:opacity-45 ${
+              className={`min-h-[40px] px-3.5 disabled:opacity-45 ${
                 effectiveFilterMode === 'active_shift'
-                  ? 'bg-[#1C1917] text-white'
-                  : 'bg-white text-[#1C1917] hover:bg-[#F5F2EB]'
+                  ? 'ios-segmented-active'
+                  : 'rounded-[7px] text-[#5C5C62] hover:text-[#1C1C1E]'
               }`}
             >
               Shift Aktif
@@ -190,7 +190,7 @@ export default function RekapTab({
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="font-mono-num min-h-[44px] rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-1.5 text-xs font-bold text-[#1C1917] focus:border-[#92400E] focus:bg-white"
+                className="font-mono-num min-h-[44px] rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-1.5 text-[13px] font-medium text-[#1C1C1E] focus:border-[#92400E] focus:bg-white"
               />
             </div>
           )}
@@ -201,7 +201,7 @@ export default function RekapTab({
             type="button"
             onClick={onRefresh}
             disabled={refreshing}
-            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#78716C] bg-white px-3.5 text-xs font-bold text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#D1D1D6] bg-white px-3.5 text-[13px] font-semibold text-[#1C1C1E] hover:bg-[#F2F2F7]"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#92400E]' : ''}`}
@@ -213,7 +213,7 @@ export default function RekapTab({
           <button
             type="button"
             onClick={handleCopyRekapWA}
-            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#92400E] bg-[#F8EEE6] px-3.5 text-xs font-bold text-[#92400E] hover:bg-[#F4E5DA]"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#D9A782] bg-[#F8EEE6] px-3.5 text-[13px] font-semibold text-[#92400E] hover:bg-[#F4E5DA]"
           >
             {copiedWA ? (
               <Check className="h-3.5 w-3.5 text-[#166534]" aria-hidden="true" />
@@ -229,7 +229,7 @@ export default function RekapTab({
             type="button"
             onClick={handleExportExcel}
             disabled={exporting}
-            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-[#15803D] px-4 text-xs font-bold text-white hover:bg-[#166534] disabled:opacity-50"
+            className="tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-[#15803D] px-4 text-[13px] font-semibold text-white hover:bg-[#166534] disabled:opacity-50"
           >
             {exporting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -241,92 +241,92 @@ export default function RekapTab({
         </div>
       </div>
 
-      {/* Ringkasan angka dalam satu pita buku besar bergaris tegas */}
-      <div className="grid grid-cols-1 rounded-[2px] border-2 border-[#1C1917] bg-white sm:grid-cols-2 lg:grid-cols-4">
-        <div className="border-b border-[#1C1917] bg-[#FAF8F4] p-4 sm:border-r lg:border-b-0">
-          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
+      {/* Ringkasan angka dalam satu kartu grouped dengan garis hairline */}
+      <div className="ios-card grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-b border-[#E5E5EA] bg-[#FDF8F4] p-4 sm:border-r lg:border-b-0">
+          <div className="flex items-center justify-between text-xs font-medium text-[#5C5C62]">
             <span>Total Omzet</span>
             <TrendingUp className="h-4 w-4 text-[#92400E]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-2xl font-extrabold text-[#1C1917]">
+          <div className="font-mono-num mt-1.5 text-[24px] font-bold tracking-tight text-[#1C1C1E]">
             {formatRp(metrics.totalOmzet)}
           </div>
-          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+          <div className="mt-1 text-xs text-[#5C5C62]">
             {filteredData.txs.length} transaksi tercatat
           </div>
         </div>
 
-        <div className="border-b border-[#1C1917] p-4 lg:border-b-0 lg:border-r">
-          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
+        <div className="border-b border-[#E5E5EA] p-4 lg:border-b-0 lg:border-r">
+          <div className="flex items-center justify-between text-xs font-medium text-[#5C5C62]">
             <span>Tunai Laci</span>
             <Banknote className="h-4 w-4 text-[#166534]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#166534]">
+          <div className="font-mono-num mt-1.5 text-[20px] font-bold tracking-tight text-[#166534]">
             {formatRp(metrics.tunaiSales)}
           </div>
-          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+          <div className="mt-1 text-xs text-[#5C5C62]">
             Penjualan tunai masuk laci
           </div>
         </div>
 
-        <div className="border-b border-[#1C1917] p-4 sm:border-b-0 sm:border-r">
-          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
+        <div className="border-b border-[#E5E5EA] p-4 sm:border-b-0 sm:border-r">
+          <div className="flex items-center justify-between text-xs font-medium text-[#5C5C62]">
             <span>Non-Tunai QRIS</span>
-            <QrCode className="h-4 w-4 text-[#1C1917]" aria-hidden="true" />
+            <QrCode className="h-4 w-4 text-[#1C1C1E]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#1C1917]">
+          <div className="font-mono-num mt-1.5 text-[20px] font-bold tracking-tight text-[#1C1C1E]">
             {formatRp(metrics.qrisSales)}
           </div>
-          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+          <div className="mt-1 text-xs text-[#5C5C62]">
             Terpisah dari laci tunai
           </div>
         </div>
 
         <div className="p-4">
-          <div className="flex items-center justify-between text-xs font-bold text-[#57534E]">
+          <div className="flex items-center justify-between text-xs font-medium text-[#5C5C62]">
             <span>Total Kas Keluar</span>
             <ArrowDownCircle className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
           </div>
-          <div className="font-mono-num mt-2 text-xl font-extrabold text-[#991B1B]">
+          <div className="font-mono-num mt-1.5 text-[20px] font-bold tracking-tight text-[#991B1B]">
             {formatRp(metrics.totalPettyCash)}
           </div>
-          <div className="mt-1 text-[11px] font-medium text-[#57534E]">
+          <div className="mt-1 text-xs text-[#5C5C62]">
             {filteredData.pcs.length} catatan petty cash
           </div>
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="rounded-[2px] border border-[#1C1917] bg-white p-5 lg:col-span-2">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="ios-card p-4 sm:p-5 lg:col-span-2">
           <div className="mb-3">
-            <h2 className="text-sm font-extrabold text-[#1C1917]">Log Transaksi</h2>
-            <p className="text-xs text-[#57534E]">
-              Klik baris atau nomor struk untuk melihat dan menyalin ulang struk digital
+            <h2 className="text-[16px] font-semibold text-[#1C1C1E]">Log Transaksi</h2>
+            <p className="text-xs text-[#5C5C62]">
+              Ketuk baris atau nomor struk untuk melihat dan menyalin ulang struk digital
             </p>
           </div>
 
           {filteredData.txs.length === 0 ? (
-            <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
-              Belum ada transaksi pada periode ini. Pilih tanggal lain atau klik Refresh Data.
+            <div className="rounded-[12px] bg-[#F7F7FA] px-4 py-12 text-center text-xs text-[#5C5C62]">
+              Belum ada transaksi pada periode ini. Pilih tanggal lain atau ketuk Refresh Data.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[2px] border border-[#1C1917]">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
+            <div className="overflow-x-auto rounded-[12px] border border-[#E5E5EA]">
+              <table className="w-full text-left text-[13px]">
+                <thead className="border-b border-[#E5E5EA] bg-[#F7F7FA] text-[#5C5C62]">
                   <tr>
-                    <th className="px-3.5 py-2.5 font-bold">No. Struk</th>
-                    <th className="px-3.5 py-2.5 font-bold">Waktu</th>
-                    <th className="px-3.5 py-2.5 font-bold">Pelanggan</th>
-                    <th className="px-3.5 py-2.5 font-bold">Metode</th>
-                    <th className="px-3.5 py-2.5 text-right font-bold">Total</th>
+                    <th className="px-3.5 py-2.5 text-xs font-semibold">No. Struk</th>
+                    <th className="px-3.5 py-2.5 text-xs font-semibold">Waktu</th>
+                    <th className="px-3.5 py-2.5 text-xs font-semibold">Pelanggan</th>
+                    <th className="px-3.5 py-2.5 text-xs font-semibold">Metode</th>
+                    <th className="px-3.5 py-2.5 text-right text-xs font-semibold">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#CFC7B8]">
+                <tbody className="divide-y divide-[#E5E5EA]">
                   {filteredData.txs.map((tx) => (
                     <tr
                       key={tx.id}
                       onClick={() => onSelectTransaction(tx)}
-                      className="cursor-pointer transition-colors hover:bg-[#FAF8F4]"
+                      className="cursor-pointer transition-colors hover:bg-[#F7F7FA]"
                     >
                       <td className="px-3.5 py-2">
                         <button
@@ -336,34 +336,34 @@ export default function RekapTab({
                             onSelectTransaction(tx);
                           }}
                           aria-label={`Buka struk ${tx.receipt_no}`}
-                          className="font-mono-num min-h-[36px] text-left font-bold text-[#92400E] underline-offset-2 hover:underline"
+                          className="font-mono-num min-h-[38px] text-left font-semibold text-[#92400E] hover:underline"
                         >
                           {tx.receipt_no}
                         </button>
                       </td>
-                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-[#57534E]">
+                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-xs text-[#5C5C62]">
                         {formatDateTime(tx.created_at)}
                       </td>
                       <td className="px-3.5 py-2.5">
-                        <span className="font-semibold text-[#1C1917]">
+                        <span className="font-medium text-[#1C1C1E]">
                           {tx.customer_name || 'Tamu'}
                         </span>
-                        <span className="ml-1.5 text-[11px] text-[#57534E]">
+                        <span className="ml-1.5 text-xs text-[#5C5C62]">
                           ({tx.order_type})
                         </span>
                       </td>
                       <td className="px-3.5 py-2.5">
                         <span
-                          className={`inline-block rounded-[2px] border px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                          className={`inline-block rounded-[6px] px-2 py-0.5 text-[11px] font-semibold ${
                             tx.payment_method === 'Tunai'
-                              ? 'border-[#166534] bg-[#E8F2EC] text-[#166534]'
-                              : 'border-[#57534E] bg-[#EAE4D7] text-[#1C1917]'
+                              ? 'bg-[#E8F5EC] text-[#166534]'
+                              : 'bg-[#E5E5EA] text-[#1C1C1E]'
                           }`}
                         >
                           {tx.payment_method}
                         </span>
                       </td>
-                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-[#1C1917]">
+                      <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-right font-semibold text-[#1C1C1E]">
                         {formatRp(tx.total_amount)}
                       </td>
                     </tr>
@@ -374,34 +374,34 @@ export default function RekapTab({
           )}
         </div>
 
-        <div className="rounded-[2px] border border-[#1C1917] bg-white p-5">
-          <h2 className="mb-1 text-sm font-extrabold text-[#1C1917]">Menu Terlaris</h2>
-          <p className="mb-3 border-b border-[#1C1917] pb-3 text-xs text-[#57534E]">
+        <div className="ios-card p-4 sm:p-5">
+          <h2 className="mb-1 text-[16px] font-semibold text-[#1C1C1E]">Menu Terlaris</h2>
+          <p className="mb-3 border-b border-[#E5E5EA] pb-3 text-xs text-[#5C5C62]">
             Urutan jumlah terjual terbanyak
           </p>
 
           {topMenus.length === 0 ? (
-            <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
+            <div className="rounded-[12px] bg-[#F7F7FA] px-4 py-12 text-center text-xs text-[#5C5C62]">
               Belum ada menu terjual pada periode ini.
             </div>
           ) : (
-            <ol className="divide-y divide-[#CFC7B8]">
+            <ol className="divide-y divide-[#E5E5EA]">
               {topMenus.map((m, idx) => (
-                <li key={m.menu_id} className="flex items-center justify-between gap-2 py-3">
+                <li key={m.menu_id} className="flex items-center justify-between gap-2.5 py-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-[#1C1917] bg-[#1C1917] text-[11px] font-bold text-white">
+                    <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] bg-[#F2F2F7] text-xs font-semibold text-[#1C1C1E]">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-bold text-[#1C1917]">{m.name}</div>
-                      <div className="text-[11px] text-[#57534E]">{m.category}</div>
+                      <div className="truncate text-[14px] font-semibold text-[#1C1C1E]">{m.name}</div>
+                      <div className="text-xs text-[#5C5C62]">{m.category}</div>
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-mono-num text-xs font-bold text-[#92400E]">
+                    <div className="font-mono-num text-[13px] font-semibold text-[#92400E]">
                       {m.qty} cup
                     </div>
-                    <div className="font-mono-num text-[11px] text-[#57534E]">
+                    <div className="font-mono-num text-xs text-[#5C5C62]">
                       {formatRp(m.revenue)}
                     </div>
                   </div>

@@ -124,15 +124,15 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-3">
-      <div className="rounded-[2px] border border-[#1C1917] bg-white p-5 lg:self-start">
-        <h2 className="border-b border-[#1C1917] pb-3 text-sm font-extrabold text-[#1C1917]">
+    <div className="grid gap-4 lg:grid-cols-3">
+      <div className="ios-card p-4 sm:p-5 lg:self-start">
+        <h2 className="border-b border-[#E5E5EA] pb-3 text-[16px] font-semibold text-[#1C1C1E]">
           Tambah Menu Baru
         </h2>
 
         <form onSubmit={handleAddMenu} className="mt-4 space-y-3.5">
           <div>
-            <label htmlFor="menu-name" className="mb-1 block text-xs font-bold text-[#1C1917]">
+            <label htmlFor="menu-name" className="mb-1 block text-[13px] font-medium text-[#1C1C1E]">
               Nama Menu
             </label>
             <input
@@ -141,20 +141,20 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Kopi Susu Gula Aren"
-              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+              className="min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="menu-cat" className="mb-1 block text-xs font-bold text-[#1C1917]">
+              <label htmlFor="menu-cat" className="mb-1 block text-[13px] font-medium text-[#1C1C1E]">
                 Kategori
               </label>
               <select
                 id="menu-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] focus:border-[#92400E] focus:bg-white"
+                className="min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] text-[#1C1C1E] focus:border-[#92400E] focus:bg-white"
               >
                 {MENU_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -165,7 +165,7 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
             </div>
 
             <div>
-              <label htmlFor="menu-price" className="mb-1 block text-xs font-bold text-[#1C1917]">
+              <label htmlFor="menu-price" className="mb-1 block text-[13px] font-medium text-[#1C1C1E]">
                 Harga Dasar (Rp)
               </label>
               <input
@@ -175,13 +175,13 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                 value={basePrice}
                 onChange={(e) => setBasePrice(e.target.value.replace(/\D/g, ''))}
                 placeholder="18000"
-                className="font-mono-num min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm font-bold text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+                className="font-mono-num min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] font-semibold text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="menu-desc" className="mb-1 block text-xs font-bold text-[#1C1917]">
+            <label htmlFor="menu-desc" className="mb-1 block text-[13px] font-medium text-[#1C1C1E]">
               Deskripsi 1 Baris (Opsional)
             </label>
             <input
@@ -191,22 +191,22 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Espresso house blend + susu segar + gula aren"
-              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+              className="min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
             />
           </div>
 
           <label
             htmlFor="menu-has-variants"
-            className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2"
+            className="flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-[10px] bg-[#F7F7FA] px-3.5 py-2"
           >
             <input
               id="menu-has-variants"
               type="checkbox"
               checked={hasVariants}
               onChange={(e) => setHasVariants(e.target.checked)}
-              className="h-4 w-4 accent-[#92400E]"
+              className="h-4 w-4 accent-[#B45309]"
             />
-            <span className="text-xs font-bold text-[#1C1917]">
+            <span className="text-[13px] font-medium text-[#1C1C1E]">
               Varian Hot/Iced & Sugar Level
             </span>
           </label>
@@ -214,7 +214,7 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
           <button
             type="submit"
             disabled={adding}
-            className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#1C1917] bg-[#B45309] py-2.5 text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-50"
+            className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#B45309] py-2.5 text-[15px] font-semibold text-white hover:bg-[#92400E] disabled:opacity-50"
           >
             {adding ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -226,31 +226,31 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
         </form>
       </div>
 
-      <div className="min-w-0 rounded-[2px] border border-[#1C1917] bg-white p-5 lg:col-span-2">
+      <div className="ios-card min-w-0 p-4 sm:p-5 lg:col-span-2">
         <div className="mb-3">
-          <h2 className="text-sm font-extrabold text-[#1C1917]">Daftar Menu ({menus.length})</h2>
-          <p className="text-xs text-[#57534E]">
-            Ubah harga langsung pada kolom harga lalu tekan Enter atau tombol centang, atau ganti status tersedia / habis
+          <h2 className="text-[16px] font-semibold text-[#1C1C1E]">Daftar Menu ({menus.length})</h2>
+          <p className="text-xs text-[#5C5C62]">
+            Ubah harga langsung pada kolom harga lalu tekan Enter atau tombol centang, atau ketuk status untuk mengubah ketersediaan
           </p>
         </div>
 
         {menus.length === 0 ? (
-          <div className="rounded-[2px] border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-12 text-center text-xs text-[#57534E]">
+          <div className="rounded-[12px] bg-[#F7F7FA] px-4 py-12 text-center text-xs text-[#5C5C62]">
             Belum ada menu terdaftar. Tambahkan menu melalui formulir Tambah Menu Baru.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-[2px] border border-[#1C1917]">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
+          <div className="overflow-x-auto rounded-[12px] border border-[#E5E5EA]">
+            <table className="w-full text-left text-[13px]">
+              <thead className="border-b border-[#E5E5EA] bg-[#F7F7FA] text-[#5C5C62]">
                 <tr>
-                  <th className="px-3.5 py-2.5 font-bold">Nama Menu</th>
-                  <th className="px-3.5 py-2.5 font-bold">Kategori</th>
-                  <th className="px-3.5 py-2.5 font-bold">Harga Dasar</th>
-                  <th className="px-3.5 py-2.5 text-center font-bold">Status</th>
-                  <th className="w-14 px-3 py-2.5 text-right font-bold">Hapus</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Nama Menu</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Kategori</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Harga Dasar</th>
+                  <th className="px-3.5 py-2.5 text-center text-xs font-semibold">Status</th>
+                  <th className="w-14 px-3 py-2.5 text-right text-xs font-semibold">Hapus</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#CFC7B8]">
+              <tbody className="divide-y divide-[#E5E5EA]">
                 {menus.map((menu) => {
                   const editedVal = priceEdits[menu.id];
                   const isEdited =
@@ -260,26 +260,26 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                   const isBusy = busyId === menu.id;
 
                   return (
-                    <tr key={menu.id} className="hover:bg-[#FAF8F4]">
-                      <td className="px-3.5 py-2.5">
-                        <div className="font-bold text-[#1C1917]">{menu.name}</div>
+                    <tr key={menu.id} className="hover:bg-[#F7F7FA]">
+                      <td className="px-3.5 py-3">
+                        <div className="font-semibold text-[#1C1C1E]">{menu.name}</div>
                         {menu.description && (
-                          <div className="max-w-xs truncate text-[11px] text-[#57534E]">
+                          <div className="max-w-xs truncate text-xs text-[#5C5C62]">
                             {menu.description}
                           </div>
                         )}
-                        <div className="mt-0.5 text-[11px] text-[#57534E]">
+                        <div className="mt-0.5 text-[11px] text-[#5C5C62]">
                           {menu.has_variants ? 'Varian Hot/Iced' : 'Tanpa varian'}
                         </div>
                       </td>
 
-                      <td className="px-3.5 py-2.5">
-                        <span className="inline-block rounded-[2px] border border-[#78716C] bg-[#F5F2EB] px-2 py-0.5 font-semibold text-[#1C1917]">
+                      <td className="px-3.5 py-3">
+                        <span className="inline-block rounded-[6px] bg-[#F2F2F7] px-2 py-0.5 text-xs font-medium text-[#1C1C1E]">
                           {menu.category}
                         </span>
                       </td>
 
-                      <td className="px-3.5 py-2.5">
+                      <td className="px-3.5 py-3">
                         <div className="flex items-center gap-1.5">
                           <input
                             type="text"
@@ -298,7 +298,7 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                               }
                             }}
                             aria-label={`Harga ${menu.name}`}
-                            className="font-mono-num min-h-[44px] w-24 rounded-[2px] border border-[#78716C] bg-white px-2 text-xs font-bold text-[#1C1917] focus:border-[#92400E]"
+                            className="font-mono-num min-h-[44px] w-24 rounded-[10px] border border-[#D1D1D6] bg-white px-2.5 text-[13px] font-semibold text-[#1C1C1E] focus:border-[#92400E]"
                           />
                           {isEdited ? (
                             <button
@@ -306,43 +306,43 @@ export default function MenuTab({ menus, onRefresh, showToast }) {
                               disabled={isBusy}
                               onClick={() => handleSavePrice(menu)}
                               aria-label={`Simpan harga ${menu.name}`}
-                              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-[#1C1917] bg-[#15803D] text-white hover:bg-[#166534]"
+                              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] bg-[#15803D] text-white hover:bg-[#166534]"
                               title="Simpan harga"
                             >
                               <Check className="h-4 w-4" aria-hidden="true" />
                             </button>
                           ) : (
-                            <span className="font-mono-num hidden text-[11px] font-medium text-[#57534E] sm:inline">
+                            <span className="font-mono-num hidden text-xs text-[#5C5C62] sm:inline">
                               {formatRp(menu.base_price)}
                             </span>
                           )}
                         </div>
                       </td>
 
-                      <td className="px-3.5 py-2.5 text-center">
+                      <td className="px-3.5 py-3 text-center">
                         <button
                           type="button"
                           disabled={isBusy}
                           aria-pressed={Boolean(menu.is_sold_out)}
                           aria-label={`Ubah status ${menu.name}, saat ini ${menu.is_sold_out ? 'habis' : 'tersedia'}`}
                           onClick={() => handleToggleSoldOut(menu)}
-                          className={`tactile-press min-h-[44px] rounded-[2px] border px-3 text-[11px] font-bold uppercase tracking-wide ${
+                          className={`tactile-press min-h-[44px] rounded-[10px] px-3 text-xs font-semibold ${
                             menu.is_sold_out
-                              ? 'border-[#1C1917] bg-[#1C1917] text-white hover:bg-[#44403C]'
-                              : 'border-[#166534] bg-[#E8F2EC] text-[#166534] hover:bg-[#DCECE2]'
+                              ? 'bg-[#1C1C1E] text-white hover:bg-[#3A3A3C]'
+                              : 'bg-[#E8F5EC] text-[#166534] hover:bg-[#D1F0DC]'
                           }`}
                         >
-                          {menu.is_sold_out ? 'HABIS' : 'TERSEDIA'}
+                          {menu.is_sold_out ? 'Habis' : 'Tersedia'}
                         </button>
                       </td>
 
-                      <td className="px-3 py-2.5 text-right">
+                      <td className="px-3 py-3 text-right">
                         <button
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleDeleteMenu(menu)}
                           aria-label={`Hapus menu ${menu.name}`}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] text-[#57534E] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#5C5C62] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
                           title="Hapus menu"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />

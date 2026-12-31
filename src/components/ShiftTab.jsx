@@ -165,14 +165,14 @@ export default function ShiftTab({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {!activeShift ? (
-        <div className="mx-auto max-w-lg rounded-[2px] border-2 border-[#1C1917] bg-white p-6">
-          <div className="flex items-center gap-3 border-b border-[#1C1917] pb-4">
+        <div className="ios-card mx-auto max-w-lg p-5 sm:p-6">
+          <div className="flex items-center gap-3 border-b border-[#E5E5EA] pb-4">
             <PlayCircle className="h-5 w-5 shrink-0 text-[#92400E]" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-extrabold text-[#1C1917]">Buka Shift Kasir</h2>
-              <p className="text-xs text-[#57534E]">
+              <h2 className="text-[17px] font-semibold text-[#1C1C1E]">Buka Shift Kasir</h2>
+              <p className="text-xs text-[#5C5C62]">
                 Catat kasir bertugas dan modal awal uang tunai di laci
               </p>
             </div>
@@ -180,7 +180,7 @@ export default function ShiftTab({
 
           <form onSubmit={handleOpenShift} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="cashier-name" className="mb-1.5 block text-xs font-bold text-[#1C1917]">
+              <label htmlFor="cashier-name" className="mb-1.5 block text-[13px] font-medium text-[#1C1C1E]">
                 Nama Kasir
               </label>
               <input
@@ -189,12 +189,12 @@ export default function ShiftTab({
                 value={cashierName}
                 onChange={(e) => setCashierName(e.target.value)}
                 placeholder="Contoh: Budi / Shift Pagi"
-                className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+                className="min-h-[46px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3.5 py-2 text-[15px] text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="opening-cash" className="mb-1.5 block text-xs font-bold text-[#1C1917]">
+              <label htmlFor="opening-cash" className="mb-1.5 block text-[13px] font-medium text-[#1C1C1E]">
                 Modal Awal Laci (Rp)
               </label>
               <input
@@ -203,11 +203,11 @@ export default function ShiftTab({
                 inputMode="numeric"
                 value={openingCash}
                 onChange={(e) => setOpeningCash(e.target.value.replace(/\D/g, ''))}
-                className="font-mono-num min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3.5 py-2 text-base font-bold text-[#1C1917] focus:border-[#92400E] focus:bg-white"
+                className="font-mono-num min-h-[46px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3.5 py-2 text-[17px] font-semibold text-[#1C1C1E] focus:border-[#92400E] focus:bg-white"
               />
-              <p className="mt-1 text-[11px] text-[#57534E]">
+              <p className="mt-1 text-xs text-[#5C5C62]">
                 Terbaca:{' '}
-                <span className="font-mono-num font-bold text-[#1C1917]">
+                <span className="font-mono-num font-semibold text-[#1C1C1E]">
                   {formatRp(openingCash)}
                 </span>
               </p>
@@ -216,7 +216,7 @@ export default function ShiftTab({
             <button
               type="submit"
               disabled={openingLoading}
-              className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#1C1917] bg-[#B45309] py-2.5 text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-50"
+              className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#B45309] py-2.5 text-[15px] font-semibold text-white hover:bg-[#92400E] disabled:opacity-50"
             >
               {openingLoading ? (
                 <>
@@ -233,19 +233,19 @@ export default function ShiftTab({
           </form>
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[2px] border border-[#1C1917] bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1917] pb-3.5">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="ios-card p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-3.5">
               <div className="flex items-center gap-2.5">
                 <ArrowDownCircle className="h-5 w-5 shrink-0 text-[#92400E]" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#1C1917]">Kas Keluar (Petty Cash)</h2>
-                  <p className="text-xs text-[#57534E]">
+                  <h2 className="text-[16px] font-semibold text-[#1C1C1E]">Kas Keluar (Petty Cash)</h2>
+                  <p className="text-xs text-[#5C5C62]">
                     Pengeluaran tunai dari laci (es batu, galon, susu)
                   </p>
                 </div>
               </div>
-              <span className="font-mono-num rounded-[2px] border border-[#1C1917] bg-[#F5F2EB] px-2.5 py-1 text-xs font-bold text-[#1C1917]">
+              <span className="font-mono-num rounded-[8px] bg-[#F2F2F7] px-2.5 py-1 text-[13px] font-semibold text-[#1C1C1E]">
                 {formatRp(shiftStats.pettyTotal)}
               </span>
             </div>
@@ -261,7 +261,7 @@ export default function ShiftTab({
                   value={pcDesc}
                   onChange={(e) => setPcDesc(e.target.value)}
                   placeholder="Keterangan (mis. Es batu 2 bal)"
-                  className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+                  className="min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
                 />
               </div>
               <div className="sm:w-32">
@@ -275,13 +275,13 @@ export default function ShiftTab({
                   value={pcAmount}
                   onChange={(e) => setPcAmount(e.target.value.replace(/\D/g, ''))}
                   placeholder="Nominal Rp"
-                  className="font-mono-num min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm font-bold text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+                  className="font-mono-num min-h-[44px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3 py-2 text-[15px] font-semibold text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
                 />
               </div>
               <button
                 type="submit"
                 disabled={pcLoading}
-                className="tactile-press flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-[#1C1917] px-4 text-xs font-bold text-white hover:bg-[#44403C] disabled:opacity-50"
+                className="tactile-press flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] bg-[#1C1C1E] px-4 text-[13px] font-semibold text-white hover:bg-[#3A3A3C] disabled:opacity-50"
               >
                 {pcLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -292,31 +292,31 @@ export default function ShiftTab({
               </button>
             </form>
 
-            <div className="mt-4 overflow-x-auto rounded-[2px] border border-[#1C1917]">
+            <div className="mt-4 overflow-x-auto rounded-[12px] border border-[#E5E5EA]">
               {shiftStats.shiftPetty.length === 0 ? (
-                <div className="bg-[#FAF8F4] px-4 py-8 text-center text-xs text-[#57534E]">
+                <div className="bg-[#F7F7FA] px-4 py-8 text-center text-xs text-[#5C5C62]">
                   Belum ada kas keluar pada shift ini. Isi keterangan dan nominal di atas jika ada pengeluaran laci.
                 </div>
               ) : (
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
+                <table className="w-full text-left text-[13px]">
+                  <thead className="border-b border-[#E5E5EA] bg-[#F7F7FA] text-[#5C5C62]">
                     <tr>
-                      <th className="px-3 py-2.5 font-bold">Waktu</th>
-                      <th className="px-3 py-2.5 font-bold">Keterangan</th>
-                      <th className="px-3 py-2.5 text-right font-bold">Nominal</th>
+                      <th className="px-3 py-2.5 text-xs font-semibold">Waktu</th>
+                      <th className="px-3 py-2.5 text-xs font-semibold">Keterangan</th>
+                      <th className="px-3 py-2.5 text-right text-xs font-semibold">Nominal</th>
                       <th className="w-12 px-2 py-2.5">
                         <span className="sr-only">Aksi</span>
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#CFC7B8]">
+                  <tbody className="divide-y divide-[#E5E5EA]">
                     {shiftStats.shiftPetty.map((p) => (
-                      <tr key={p.id} className="hover:bg-[#FAF8F4]">
-                        <td className="font-mono-num whitespace-nowrap px-3 py-2.5 text-[#57534E]">
+                      <tr key={p.id} className="hover:bg-[#F7F7FA]">
+                        <td className="font-mono-num whitespace-nowrap px-3 py-2.5 text-xs text-[#5C5C62]">
                           {formatDateTime(p.created_at)}
                         </td>
-                        <td className="px-3 py-2.5 font-semibold text-[#1C1917]">{p.description}</td>
-                        <td className="font-mono-num whitespace-nowrap px-3 py-2.5 text-right font-bold text-[#1C1917]">
+                        <td className="px-3 py-2.5 font-medium text-[#1C1C1E]">{p.description}</td>
+                        <td className="font-mono-num whitespace-nowrap px-3 py-2.5 text-right font-semibold text-[#1C1C1E]">
                           {formatRp(p.amount)}
                         </td>
                         <td className="px-2 py-1 text-right">
@@ -325,7 +325,7 @@ export default function ShiftTab({
                             disabled={deletingPcId === p.id}
                             onClick={() => handleDeletePettyCash(p.id)}
                             aria-label={`Hapus kas keluar ${p.description}`}
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] text-[#57534E] hover:bg-[#FEF2F2] hover:text-[#991B1B] disabled:opacity-45"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#5C5C62] hover:bg-[#FEF2F2] hover:text-[#991B1B] disabled:opacity-45"
                             title="Hapus"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -339,52 +339,52 @@ export default function ShiftTab({
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-[#1C1917] bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1917] pb-3.5">
+          <div className="ios-card p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] pb-3.5">
               <div className="flex items-center gap-2.5">
                 <Wallet className="h-5 w-5 shrink-0 text-[#166534]" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#1C1917]">
+                  <h2 className="text-[16px] font-semibold text-[#1C1C1E]">
                     Rekonsiliasi & Tutup Shift
                   </h2>
-                  <p className="text-xs text-[#57534E]">
-                    Kasir: <span className="font-bold text-[#1C1917]">{activeShift.cashier_name}</span>, buka {formatDateTime(activeShift.opened_at)}
+                  <p className="text-xs text-[#5C5C62]">
+                    Kasir: <span className="font-semibold text-[#1C1C1E]">{activeShift.cashier_name}</span>, buka {formatDateTime(activeShift.opened_at)}
                   </p>
                 </div>
               </div>
-              <span className="rounded-[2px] border border-[#166534] bg-[#E8F2EC] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#166534]">
-                SHIFT AKTIF
+              <span className="rounded-[6px] bg-[#E8F5EC] px-2 py-0.5 text-[11px] font-semibold text-[#166534]">
+                Shift Aktif
               </span>
             </div>
 
-            <div className="mt-4 space-y-2.5 border-y border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-3.5 text-sm">
-              <div className="flex justify-between gap-2">
-                <span className="text-[#57534E]">Modal Awal Laci</span>
-                <span className="font-mono-num font-semibold text-[#1C1917]">
+            <div className="mt-4 divide-y divide-[#E5E5EA] rounded-[12px] bg-[#F7F7FA] px-4 text-sm">
+              <div className="flex justify-between gap-2 py-3">
+                <span className="text-[#5C5C62]">Modal Awal Laci</span>
+                <span className="font-mono-num font-semibold text-[#1C1C1E]">
                   {formatRp(activeShift.opening_cash)}
                 </span>
               </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#57534E]">(+) Penjualan Tunai</span>
-                <span className="font-mono-num font-bold text-[#166534]">
+              <div className="flex justify-between gap-2 py-3">
+                <span className="text-[#5C5C62]">Penjualan Tunai</span>
+                <span className="font-mono-num font-semibold text-[#166534]">
                   + {formatRp(shiftStats.tunaiSales)}
                 </span>
               </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#57534E]">(-) Total Kas Keluar</span>
-                <span className="font-mono-num font-bold text-[#991B1B]">
+              <div className="flex justify-between gap-2 py-3">
+                <span className="text-[#5C5C62]">Total Kas Keluar</span>
+                <span className="font-mono-num font-semibold text-[#991B1B]">
                   - {formatRp(shiftStats.pettyTotal)}
                 </span>
               </div>
-              <div className="flex justify-between gap-2 border-t border-[#1C1917] pt-2.5 text-base font-extrabold">
+              <div className="flex justify-between gap-2 py-3.5 text-[16px] font-bold">
                 <span>Saldo Laci Seharusnya</span>
-                <span className="font-mono-num text-[#1C1917]">
+                <span className="font-mono-num text-[#1C1C1E]">
                   {formatRp(shiftStats.expectedDrawer)}
                 </span>
               </div>
-              <div className="flex justify-between gap-2 border-t border-[#CFC7B8] pt-2 text-xs text-[#57534E]">
+              <div className="flex justify-between gap-2 py-2.5 text-xs text-[#5C5C62]">
                 <span>Penjualan QRIS (terpisah dari laci tunai)</span>
-                <span className="font-mono-num font-bold text-[#1C1917]">
+                <span className="font-mono-num font-semibold text-[#1C1C1E]">
                   {formatRp(shiftStats.qrisSales)}
                 </span>
               </div>
@@ -392,7 +392,7 @@ export default function ShiftTab({
 
             <form onSubmit={handleCloseShift} className="mt-4 space-y-3.5">
               <div>
-                <label htmlFor="actual-cash" className="mb-1.5 block text-xs font-bold text-[#1C1917]">
+                <label htmlFor="actual-cash" className="mb-1.5 block text-[13px] font-medium text-[#1C1C1E]">
                   Uang Fisik Aktual di Laci (Rp)
                 </label>
                 <input
@@ -401,23 +401,23 @@ export default function ShiftTab({
                   inputMode="numeric"
                   value={actualCashInput}
                   onChange={(e) => setActualCashInput(e.target.value.replace(/\D/g, ''))}
-                  placeholder="Hitung uang tunai di laci lalu masukkan angka..."
-                  className="font-mono-num min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-white px-3.5 py-2 text-base font-bold text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E]"
+                  placeholder="Hitung uang tunai di laci lalu masukkan angka"
+                  className="font-mono-num min-h-[46px] w-full rounded-[10px] border border-[#D1D1D6] bg-white px-3.5 py-2 text-[17px] font-semibold text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E]"
                 />
               </div>
 
               {reconciliationDiff !== null && (
                 <div
                   role="status"
-                  className={`flex items-center justify-between rounded-[2px] border px-4 py-3 ${
+                  className={`flex items-center justify-between rounded-[12px] border px-4 py-3 ${
                     reconciliationDiff === 0
-                      ? 'border-[#166534] bg-[#E8F2EC] text-[#166534]'
+                      ? 'border-[#BBF7D0] bg-[#E8F5EC] text-[#166534]'
                       : reconciliationDiff > 0
-                        ? 'border-[#78350F] bg-[#FEF3C7] text-[#78350F]'
-                        : 'border-[#991B1B] bg-[#FEF2F2] text-[#991B1B]'
+                        ? 'border-[#FCD34D] bg-[#FEF3C7] text-[#78350F]'
+                        : 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide">
+                  <div className="flex items-center gap-2 text-[13px] font-semibold">
                     {reconciliationDiff === 0 ? (
                       <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     ) : (
@@ -432,7 +432,7 @@ export default function ShiftTab({
                           : 'MINUS'}
                     </span>
                   </div>
-                  <span className="font-mono-num text-sm font-extrabold">
+                  <span className="font-mono-num text-[15px] font-bold">
                     {reconciliationDiff === 0
                       ? 'Rp 0'
                       : `${reconciliationDiff > 0 ? '+' : '-'}${formatRp(Math.abs(reconciliationDiff))}`}
@@ -443,7 +443,7 @@ export default function ShiftTab({
               <button
                 type="submit"
                 disabled={closingLoading || actualCashVal === null}
-                className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#1C1917] bg-[#1C1917] py-2.5 text-sm font-bold text-white hover:bg-[#44403C] disabled:opacity-45"
+                className="tactile-press flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#1C1C1E] py-2.5 text-[15px] font-semibold text-white hover:bg-[#3A3A3C] disabled:opacity-45"
               >
                 {closingLoading ? (
                   <>
@@ -462,47 +462,47 @@ export default function ShiftTab({
         </div>
       )}
 
-      <div className="rounded-[2px] border border-[#1C1917] bg-white p-5">
-        <h2 className="mb-3 text-sm font-extrabold text-[#1C1917]">Riwayat Shift Terakhir</h2>
+      <div className="ios-card p-4 sm:p-5">
+        <h2 className="mb-3 text-[16px] font-semibold text-[#1C1C1E]">Riwayat Shift Terakhir</h2>
         {recentShifts.length === 0 ? (
-          <p className="border border-dashed border-[#78716C] bg-[#FAF8F4] px-4 py-6 text-center text-xs text-[#57534E]">
+          <p className="rounded-[12px] bg-[#F7F7FA] px-4 py-6 text-center text-xs text-[#5C5C62]">
             Belum ada riwayat shift. Buka shift pertama untuk mulai mencatat arus laci.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-[2px] border border-[#1C1917]">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#1C1917] bg-[#F5F2EB] text-[#1C1917]">
+          <div className="overflow-x-auto rounded-[12px] border border-[#E5E5EA]">
+            <table className="w-full text-left text-[13px]">
+              <thead className="border-b border-[#E5E5EA] bg-[#F7F7FA] text-[#5C5C62]">
                 <tr>
-                  <th className="px-3.5 py-2.5 font-bold">Kasir</th>
-                  <th className="px-3.5 py-2.5 font-bold">Buka</th>
-                  <th className="px-3.5 py-2.5 font-bold">Tutup</th>
-                  <th className="px-3.5 py-2.5 text-right font-bold">Modal Awal</th>
-                  <th className="px-3.5 py-2.5 text-right font-bold">Fisik Akhir</th>
-                  <th className="px-3.5 py-2.5 text-center font-bold">Status</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Kasir</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Buka</th>
+                  <th className="px-3.5 py-2.5 text-xs font-semibold">Tutup</th>
+                  <th className="px-3.5 py-2.5 text-right text-xs font-semibold">Modal Awal</th>
+                  <th className="px-3.5 py-2.5 text-right text-xs font-semibold">Fisik Akhir</th>
+                  <th className="px-3.5 py-2.5 text-center text-xs font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#CFC7B8]">
+              <tbody className="divide-y divide-[#E5E5EA]">
                 {recentShifts.map((s) => (
-                  <tr key={s.id} className="hover:bg-[#FAF8F4]">
-                    <td className="px-3.5 py-2.5 font-bold text-[#1C1917]">{s.cashier_name}</td>
-                    <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-[#57534E]">
+                  <tr key={s.id} className="hover:bg-[#F7F7FA]">
+                    <td className="px-3.5 py-3 font-semibold text-[#1C1C1E]">{s.cashier_name}</td>
+                    <td className="font-mono-num whitespace-nowrap px-3.5 py-3 text-xs text-[#5C5C62]">
                       {formatDateTime(s.opened_at)}
                     </td>
-                    <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-[#57534E]">
+                    <td className="font-mono-num whitespace-nowrap px-3.5 py-3 text-xs text-[#5C5C62]">
                       {s.closed_at ? formatDateTime(s.closed_at) : '-'}
                     </td>
-                    <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-right text-[#1C1917]">
+                    <td className="font-mono-num whitespace-nowrap px-3.5 py-3 text-right text-[#1C1C1E]">
                       {formatRp(s.opening_cash)}
                     </td>
-                    <td className="font-mono-num whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-[#1C1917]">
+                    <td className="font-mono-num whitespace-nowrap px-3.5 py-3 text-right font-semibold text-[#1C1C1E]">
                       {s.closing_cash_actual != null ? formatRp(s.closing_cash_actual) : '-'}
                     </td>
-                    <td className="px-3.5 py-2.5 text-center">
+                    <td className="px-3.5 py-3 text-center">
                       <span
-                        className={`inline-block rounded-[2px] border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                        className={`inline-block rounded-[6px] px-2 py-0.5 text-[11px] font-semibold ${
                           s.status === 'open'
-                            ? 'border-[#166534] bg-[#E8F2EC] text-[#166534]'
-                            : 'border-[#57534E] bg-[#EAE4D7] text-[#1C1917]'
+                            ? 'bg-[#E8F5EC] text-[#166534]'
+                            : 'bg-[#E5E5EA] text-[#1C1C1E]'
                         }`}
                       >
                         {s.status === 'open' ? 'Aktif' : 'Ditutup'}

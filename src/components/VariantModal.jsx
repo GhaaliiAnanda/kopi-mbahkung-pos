@@ -40,7 +40,7 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/35 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -48,40 +48,43 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
         aria-modal="true"
         aria-labelledby="variant-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="paper-overlay max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-[2px] bg-white"
+        className="ios-sheet max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[20px] pb-[env(safe-area-inset-bottom)] sm:rounded-[16px] sm:pb-0"
       >
-        <div className="flex items-start justify-between gap-3 border-b-2 border-[#1C1917] px-5 py-4">
+        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
+          <div className="h-1 w-9 rounded-full bg-[#C6C6C8]" />
+        </div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#E5E5EA] px-5 py-3.5 sm:py-4">
           <div className="min-w-0">
-            <span className="text-[11px] font-bold text-[#92400E]">{menu.category}</span>
-            <h2 id="variant-modal-title" className="text-lg font-extrabold text-[#1C1917]">
+            <span className="text-xs font-medium text-[#92400E]">{menu.category}</span>
+            <h2 id="variant-modal-title" className="text-[18px] font-bold tracking-tight text-[#1C1C1E]">
               {menu.name}
             </h2>
             {menu.description && (
-              <p className="mt-0.5 text-xs text-[#57534E]">{menu.description}</p>
+              <p className="mt-0.5 text-xs text-[#5C5C62]">{menu.description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[2px] border border-transparent text-[#57534E] hover:border-[#1C1917] hover:bg-[#F5F2EB] hover:text-[#1C1917]"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F7] text-[#5C5C62] hover:bg-[#E5E5EA] hover:text-[#1C1C1E]"
             aria-label="Tutup modal varian"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5 p-5">
           <fieldset>
-            <legend className="mb-2 text-xs font-bold text-[#1C1917]">Pilihan Suhu</legend>
+            <legend className="mb-2 text-[13px] font-semibold text-[#1C1C1E]">Pilihan Suhu</legend>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 aria-pressed={temp === 'Hot'}
                 onClick={() => setTemp('Hot')}
-                className={`tactile-press flex min-h-[48px] items-center justify-between rounded-[2px] border px-3.5 text-left text-sm font-bold ${
+                className={`tactile-press flex min-h-[48px] items-center justify-between rounded-[12px] border px-3.5 text-left text-[14px] font-semibold ${
                   temp === 'Hot'
-                    ? 'border-[#92400E] bg-[#F8EEE6] text-[#92400E]'
-                    : 'border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#FAF8F4]'
+                    ? 'border-[#D9A782] bg-[#F8EEE6] text-[#92400E]'
+                    : 'border-[#E5E5EA] bg-[#F7F7FA] text-[#1C1C1E] hover:bg-[#F2F2F7]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -95,10 +98,10 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
                 type="button"
                 aria-pressed={temp === 'Iced'}
                 onClick={() => setTemp('Iced')}
-                className={`tactile-press flex min-h-[48px] items-center justify-between rounded-[2px] border px-3.5 text-left text-sm font-bold ${
+                className={`tactile-press flex min-h-[48px] items-center justify-between rounded-[12px] border px-3.5 text-left text-[14px] font-semibold ${
                   temp === 'Iced'
-                    ? 'border-[#92400E] bg-[#F8EEE6] text-[#92400E]'
-                    : 'border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#FAF8F4]'
+                    ? 'border-[#D9A782] bg-[#F8EEE6] text-[#92400E]'
+                    : 'border-[#E5E5EA] bg-[#F7F7FA] text-[#1C1C1E] hover:bg-[#F2F2F7]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -111,18 +114,18 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-xs font-bold text-[#1C1917]">Sugar Level</legend>
-            <div className="grid grid-cols-3 gap-2">
+            <legend className="mb-2 text-[13px] font-semibold text-[#1C1C1E]">Sugar Level</legend>
+            <div className="ios-segmented grid grid-cols-3">
               {SUGAR_OPTIONS.map((opt) => (
                 <button
                   key={opt}
                   type="button"
                   aria-pressed={sugar === opt}
                   onClick={() => setSugar(opt)}
-                  className={`tactile-press min-h-[44px] rounded-[2px] border px-2 text-xs font-bold ${
+                  className={`tactile-press min-h-[42px] px-2 text-[13px] font-semibold ${
                     sugar === opt
-                      ? 'border-[#1C1917] bg-[#1C1917] text-white'
-                      : 'border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#FAF8F4]'
+                      ? 'ios-segmented-active'
+                      : 'rounded-[7px] text-[#5C5C62] hover:text-[#1C1C1E]'
                   }`}
                 >
                   {opt}
@@ -132,7 +135,7 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
           </fieldset>
 
           <div>
-            <label htmlFor="variant-note" className="mb-1.5 block text-xs font-bold text-[#1C1917]">
+            <label htmlFor="variant-note" className="mb-1.5 block text-[13px] font-semibold text-[#1C1C1E]">
               Catatan Barista (Opsional)
             </label>
             <input
@@ -142,27 +145,27 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Contoh: es sedikit, extra shot, pisah gula"
-              className="min-h-[44px] w-full rounded-[2px] border border-[#78716C] bg-[#FAF8F4] px-3 py-2 text-sm text-[#1C1917] placeholder:text-[#57534E] focus:border-[#92400E] focus:bg-white"
+              className="min-h-[46px] w-full rounded-[10px] border border-[#D1D1D6] bg-[#F7F7FA] px-3.5 py-2 text-[15px] text-[#1C1C1E] placeholder:text-[#5C5C62] focus:border-[#92400E] focus:bg-white"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#1C1917] pt-4">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E5EA] pt-4">
+            <div className="inline-flex items-center rounded-[12px] bg-[#F2F2F7] p-0.5">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="tactile-press flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#78716C] bg-[#FAF8F4] text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
+                className="tactile-press flex h-11 w-11 items-center justify-center rounded-[10px] text-[#1C1C1E] hover:bg-white"
                 aria-label="Kurangi jumlah"
               >
                 <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
-              <span className="font-mono-num w-8 text-center text-base font-extrabold text-[#1C1917]">
+              <span className="font-mono-num w-9 text-center text-[17px] font-semibold text-[#1C1C1E]">
                 {qty}
               </span>
               <button
                 type="button"
                 onClick={() => setQty((q) => q + 1)}
-                className="tactile-press flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#78716C] bg-[#FAF8F4] text-[#1C1917] hover:border-[#1C1917] hover:bg-[#F5F2EB]"
+                className="tactile-press flex h-11 w-11 items-center justify-center rounded-[10px] text-[#1C1C1E] hover:bg-white"
                 aria-label="Tambah jumlah"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
@@ -171,7 +174,7 @@ export default function VariantModal({ menu, onClose, onConfirm }) {
 
             <button
               type="submit"
-              className="tactile-press flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1917] bg-[#B45309] px-5 text-sm font-bold text-white hover:bg-[#92400E]"
+              className="tactile-press flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[#B45309] px-5 text-[15px] font-semibold text-white hover:bg-[#92400E]"
             >
               <span>Tambah</span>
               <span className="font-mono-num">{formatRp(subtotal)}</span>

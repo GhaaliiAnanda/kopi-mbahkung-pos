@@ -23,10 +23,10 @@ import Toast from './components/Toast';
 const OPEN_BILLS_STORAGE_KEY = 'mbahkung_open_bills_v1';
 
 const TABS = [
-  { id: 'kasir', label: 'Kasir', icon: ShoppingBag, ownerOnly: false },
-  { id: 'shift', label: 'Kas & Shift', icon: Wallet, ownerOnly: false },
-  { id: 'rekap', label: 'Rekap & Excel', icon: BarChart3, ownerOnly: true },
-  { id: 'menu', label: 'Kelola Menu', icon: UtensilsCrossed, ownerOnly: true },
+  { id: 'kasir', label: 'Kasir', shortLabel: 'Kasir', icon: ShoppingBag, ownerOnly: false },
+  { id: 'shift', label: 'Kas & Shift', shortLabel: 'Shift', icon: Wallet, ownerOnly: false },
+  { id: 'rekap', label: 'Rekap & Excel', shortLabel: 'Rekap', icon: BarChart3, ownerOnly: true },
+  { id: 'menu', label: 'Kelola Menu', shortLabel: 'Menu', icon: UtensilsCrossed, ownerOnly: true },
 ];
 
 function readOpenBills() {
@@ -246,31 +246,31 @@ export default function App() {
 
   if (supabaseInitError || !supabase) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#F5F2EB] px-4 py-8 text-[#1C1917]">
+      <main className="flex min-h-dvh items-center justify-center bg-[#F2F2F7] px-4 py-8 text-[#1C1C1E]">
         <div
           role="alert"
-          className="w-full max-w-md rounded-[2px] border-2 border-[#1C1917] bg-white p-6"
+          className="ios-card w-full max-w-md p-6"
         >
-          <div className="flex items-start gap-3 border-b border-[#1C1917] pb-4">
+          <div className="flex items-start gap-3 border-b border-[#E5E5EA] pb-4">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#991B1B]" aria-hidden="true" />
             <div>
-              <h1 className="text-base font-extrabold text-[#1C1917]">
+              <h1 className="text-base font-semibold text-[#1C1C1E]">
                 Konfigurasi Supabase Bermasalah
               </h1>
-              <p className="mt-1 text-xs text-[#57534E]">
+              <p className="mt-1 text-xs text-[#5C5C62]">
                 Aplikasi tidak bisa terhubung ke server karena environment variable belum benar.
               </p>
             </div>
           </div>
 
-          <p className="font-mono-num mt-4 break-words rounded-[2px] border border-[#991B1B] bg-[#FEF2F2] p-3 text-xs text-[#991B1B]">
+          <p className="font-mono-num mt-4 break-words rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#991B1B]">
             {supabaseInitError || 'Koneksi Supabase tidak tersedia.'}
           </p>
 
-          <p className="mt-3 text-xs text-[#57534E]">
-            Periksa <span className="font-mono-num font-bold text-[#1C1917]">VITE_SUPABASE_URL</span> dan{' '}
-            <span className="font-mono-num font-bold text-[#1C1917]">VITE_SUPABASE_ANON_KEY</span> di file{' '}
-            <span className="font-mono-num font-bold text-[#1C1917]">.env</span> atau pengaturan Environment Variables di Vercel, lalu deploy ulang.
+          <p className="mt-3 text-xs leading-relaxed text-[#5C5C62]">
+            Periksa <span className="font-mono-num font-semibold text-[#1C1C1E]">VITE_SUPABASE_URL</span> dan{' '}
+            <span className="font-mono-num font-semibold text-[#1C1C1E]">VITE_SUPABASE_ANON_KEY</span> di file{' '}
+            <span className="font-mono-num font-semibold text-[#1C1C1E]">.env</span> atau pengaturan Environment Variables di Vercel, lalu deploy ulang.
           </p>
         </div>
       </main>
@@ -282,9 +282,9 @@ export default function App() {
       <div
         role="status"
         aria-live="polite"
-        className="flex min-h-dvh items-center justify-center bg-[#F5F2EB] px-4"
+        className="flex min-h-dvh items-center justify-center bg-[#F2F2F7] px-4"
       >
-        <div className="flex items-center gap-2.5 border border-[#1C1917] bg-white px-5 py-3 text-sm font-semibold text-[#1C1917]">
+        <div className="ios-card flex items-center gap-2.5 px-5 py-3.5 text-sm font-medium text-[#1C1C1E]">
           <Loader2 className="h-5 w-5 animate-spin text-[#92400E]" aria-hidden="true" />
           <span>Memuat Kopi MbahKung POS...</span>
         </div>
@@ -297,38 +297,38 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#F5F2EB] text-[#1C1917]">
-      <header className="sticky top-0 z-30 border-b-2 border-[#1C1917] bg-[#F5F2EB]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2">
+    <div className="min-h-dvh bg-[#F2F2F7] text-[#1C1C1E]">
+      <header className="sticky top-0 z-30 border-b border-[#D1D1D6] bg-[#F9F9FB]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <img
               src="/logo.png"
               alt="Logo Kopi MbahKung"
               width="36"
               height="36"
-              className="h-9 w-9 shrink-0 rounded-full border border-[#1C1917] object-cover"
+              className="h-9 w-9 shrink-0 rounded-full border border-[#D1D1D6] object-cover"
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="truncate text-sm font-extrabold tracking-tight text-[#1C1917]">
-                  Kopi MbahKung POS
+              <div className="flex items-center gap-1.5">
+                <span className="truncate text-[15px] font-semibold tracking-tight text-[#1C1C1E]">
+                  Kopi MbahKung
                 </span>
                 <span
                   title={session.user?.email || ''}
-                  className={`shrink-0 rounded-[2px] border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                  className={`shrink-0 rounded-[6px] px-1.5 py-0.5 text-[10px] font-semibold ${
                     isOwner
-                      ? 'border-[#92400E] bg-[#F8EEE6] text-[#92400E]'
-                      : 'border-[#57534E] bg-[#EAE4D7] text-[#1C1917]'
+                      ? 'bg-[#F8EEE6] text-[#92400E]'
+                      : 'bg-[#E5E5EA] text-[#1C1C1E]'
                   }`}
                 >
                   {isOwner ? 'Owner' : 'Kasir'}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#57534E]">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5C5C62]">
                 {activeShift ? (
                   <>
                     <span
-                      className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#15803D]"
+                      className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]"
                       aria-hidden="true"
                     />
                     <span className="truncate">Shift: {activeShift.cashier_name}</span>
@@ -336,10 +336,10 @@ export default function App() {
                 ) : (
                   <>
                     <span
-                      className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#92400E]"
+                      className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#92400E]"
                       aria-hidden="true"
                     />
-                    <span>Belum ada shift aktif</span>
+                    <span>Shift belum aktif</span>
                   </>
                 )}
               </div>
@@ -348,7 +348,7 @@ export default function App() {
 
           <nav
             aria-label="Navigasi utama"
-            className="order-3 flex w-full gap-1.5 overflow-x-auto border-t border-[#78716C] pt-2 lg:order-2 lg:w-auto lg:border-t-0 lg:pt-0"
+            className="ios-segmented hidden items-center gap-0.5 lg:flex"
           >
             {visibleTabs.map((tab) => {
               const Icon = tab.icon;
@@ -359,10 +359,10 @@ export default function App() {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`tactile-press flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[2px] border px-3 text-xs font-bold ${
+                  className={`tactile-press flex min-h-[38px] shrink-0 items-center gap-1.5 px-3.5 text-[13px] font-semibold ${
                     active
-                      ? 'border-[#1C1917] bg-[#1C1917] text-white'
-                      : 'border-transparent bg-transparent text-[#1C1917] hover:border-[#78716C] hover:bg-white'
+                      ? 'ios-segmented-active'
+                      : 'rounded-[7px] text-[#5C5C62] hover:text-[#1C1C1E]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -372,11 +372,11 @@ export default function App() {
             })}
           </nav>
 
-          <div className="order-2 flex items-center gap-2 lg:order-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {networkError && (
               <span
                 role="status"
-                className="flex min-h-[44px] items-center gap-1 rounded-[2px] border border-[#991B1B] bg-[#FEF2F2] px-2.5 text-[11px] font-bold text-[#991B1B]"
+                className="flex min-h-[44px] items-center gap-1 rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] px-2.5 text-[11px] font-semibold text-[#991B1B]"
                 title="Koneksi terputus"
               >
                 <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -387,31 +387,33 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowOpenBills(true)}
-              className={`tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[2px] border px-3 text-xs font-bold ${
+              aria-label={`Buka daftar Open Bill, ${openBills.length} pesanan`}
+              className={`tactile-press flex min-h-[44px] items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-semibold ${
                 openBills.length > 0
-                  ? 'border-[#92400E] bg-[#F8EEE6] text-[#92400E] hover:bg-[#F4E5DA]'
-                  : 'border-[#78716C] bg-white text-[#1C1917] hover:border-[#1C1917] hover:bg-[#FAF8F4]'
+                  ? 'border-[#D9A782] bg-[#F8EEE6] text-[#92400E] hover:bg-[#F4E5DA]'
+                  : 'border-[#D1D1D6] bg-white text-[#1C1C1E] hover:bg-[#F2F2F7]'
               }`}
             >
-              <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Open Bill [{openBills.length}]</span>
+              <Receipt className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Open Bill</span>
+              <span className="font-mono-num">{openBills.length}</span>
             </button>
 
             <button
               type="button"
               onClick={handleLogout}
               aria-label="Keluar akun"
-              className="tactile-press flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-[#78716C] bg-white px-2.5 text-xs font-bold text-[#1C1917] hover:border-[#991B1B] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
+              className="tactile-press flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-[#D1D1D6] bg-white px-2.5 text-[13px] font-medium text-[#5C5C62] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#991B1B]"
               title="Keluar akun"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <LogOut className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-4">
+      <main className="mx-auto max-w-7xl px-3.5 pb-24 pt-3.5 sm:px-4 lg:pb-6 lg:pt-4">
         {activeTab === 'kasir' && (
           <KasirTab
             menus={menus}
@@ -467,6 +469,37 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Fixed iOS Bottom Tab Bar for mobile & tablet */}
+      <nav
+        aria-label="Tab navigasi bawah"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#C6C6C8] bg-[#F9F9FB]/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        <div
+          className={`mx-auto grid max-w-lg ${
+            visibleTabs.length === 4 ? 'grid-cols-4' : 'grid-cols-2'
+          }`}
+        >
+          {visibleTabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setActiveTab(tab.id)}
+                className={`tactile-press flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-semibold ${
+                  active ? 'text-[#92400E]' : 'text-[#5C5C62] hover:text-[#1C1C1E]'
+                }`}
+              >
+                <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.75} aria-hidden="true" />
+                <span>{tab.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {showOpenBills && (
         <OpenBillsModal

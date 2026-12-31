@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", monospace;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #F5F2EB;
-    color: #1C1917;
+    background-color: #F2F2F7;
+    color: #1C1C1E;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Interactive pointer affordance (Tailwind v4 preflight resets buttons to default) */
@@ -40,22 +41,43 @@
   }
 
   .font-mono-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
   }
 }
 
+.ios-card {
+  background-color: #FFFFFF;
+  border: 0.5px solid #D1D1D6;
+  border-radius: 14px;
+}
+
+.ios-segmented {
+  background-color: #E5E5EA;
+  border-radius: 9px;
+  padding: 2px;
+}
+
+.ios-segmented-active {
+  background-color: #FFFFFF;
+  color: #1C1C1E;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ios-sheet {
+  background-color: #FFFFFF;
+  border: 0.5px solid #D1D1D6;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
 .tactile-press {
-  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+  transition: transform 100ms ease, opacity 120ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
 .tactile-press:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.paper-overlay {
-  border: 2px solid #1C1917;
-  box-shadow: 4px 4px 0 #1C1917;
+  transform: scale(0.985);
+  opacity: 0.88;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,20 +88,22 @@
   }
   .tactile-press:active:not(:disabled) {
     transform: none;
+    opacity: 1;
   }
 }
 
-/* Scrollbar tuned to unbleached paper and espresso ink */
+/* Subtle iOS-style scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F2EB;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #78716C;
+  background: #C6C6C8;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1C1917;
+  background: #8E8E93;
 }
